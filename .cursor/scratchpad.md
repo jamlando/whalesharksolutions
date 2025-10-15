@@ -8,6 +8,7 @@
 - **NEW PHASE**: Redesign homepage with stunning hero section and improved user experience
 - **LATEST REQUEST**: Redesign services section to include website design services with interactive icon-based navigation
 - **NEW CONCEPT**: Implement responsive design for services section with scaled-down icons and mobile-optimized title display
+- **CURRENT REQUEST**: Implement Google Tag Manager (GTM) for comprehensive analytics, event tracking, and marketing integrations
 
 ## Brand Colors
 Primary Color: #F99F81 (Coral/Orange)
@@ -60,6 +61,15 @@ module.exports = {
    - Optimized image loading (SVG logo)
    - SEO optimization
    - Analytics integration
+
+4. Google Tag Manager Implementation
+   - Next.js specific implementation considerations
+   - Server-side rendering compatibility
+   - Performance impact minimization
+   - GDPR/CCPA compliance with consent management
+   - Integration with existing HubSpot tracking
+   - Cross-domain tracking setup (if needed)
+   - Mobile and desktop optimization
 
 ## High-level Task Breakdown
 
@@ -228,12 +238,71 @@ module.exports = {
       - Responsive typography: text-xs (mobile) to text-xl (xl)
       - Clean mobile interface with icons only
 
-26. Mobile-optimized whale shark behavior
+### Phase 10: Google Tag Manager Implementation (NEW)
+27. Create new Git branch for GTM implementation
     - Success Criteria:
-      - Whale shark centered on mobile (left-1/2 transform -translate-x-1/2)
-      - Whale shark positioned under selected service on larger screens
-      - Animation disabled on mobile (x: 0), enabled on larger screens
-      - Mobile: static centered position, Desktop: animated swimming
+      - New branch created: `gtm-implementation`
+      - Current work preserved in main branch
+      - Clean separation of changes
+
+28. Implement GTM container code in Next.js layout
+    - Success Criteria:
+      - GTM head script (GTM-KZPJ7TS4) added to layout.tsx
+      - GTM noscript iframe added to layout.tsx
+      - Scripts load as high as possible in <head> and <body>
+      - No console errors related to GTM
+      - Container loads on 100% of pages
+
+29. Set up GTM workspace and initial configuration
+    - Success Criteria:
+      - GTM workspace "Production - www.whalesharksolutions.com" created
+      - Preview mode connects successfully to live site
+      - Container validates without errors
+      - Basic dataLayer implementation
+
+30. Implement GA4 Configuration tag
+    - Success Criteria:
+      - GA4 Configuration tag deployed with proper Measurement ID
+      - All Pages trigger configured
+      - Enhanced measurement enabled
+      - Page view tracking active within 24 hours
+
+31. Set up basic event tracking
+    - Success Criteria:
+      - Scroll depth tracking (25%, 50%, 75%, 90%)
+      - Outbound link click tracking
+      - Form submission tracking
+      - File download tracking
+      - All events fire correctly in Preview mode
+
+32. Implement conversion tracking for business events
+    - Success Criteria:
+      - Contact form completion tracking
+      - Email signup tracking
+      - Service section interaction tracking
+      - Navigation button click tracking
+      - Conversion events properly configured
+
+33. Performance validation and optimization
+    - Success Criteria:
+      - Page load time impact < 100ms
+      - No performance degradation > 5% in Core Web Vitals
+      - GTM loads within 2 seconds on all pages
+      - Lighthouse performance score maintained
+
+34. Cross-browser and device testing
+    - Success Criteria:
+      - GTM works on Chrome, Firefox, Safari, Edge
+      - Mobile browsers (iOS Safari, Chrome Mobile) supported
+      - JavaScript disabled scenarios handled
+      - All tracking functions correctly across devices
+
+35. Documentation and team training
+    - Success Criteria:
+      - Tag inventory documented
+      - Data flow documentation complete
+      - Team access permissions configured
+      - Maintenance procedures documented
 
 ## Project Status Board
 - [x] Phase 1: Project Setup and Basic Structure
@@ -271,6 +340,16 @@ module.exports = {
   - [x] Scale down icons and whale shark for mobile optimization
   - [x] Mobile-optimized title display
   - [x] Responsive positioning and layout
+- [ ] Phase 10: Google Tag Manager Implementation (NEW)
+  - [ ] Create new Git branch for GTM implementation
+  - [ ] Implement GTM container code in Next.js layout
+  - [ ] Set up GTM workspace and initial configuration
+  - [ ] Implement GA4 Configuration tag
+  - [ ] Set up basic event tracking
+  - [ ] Implement conversion tracking for business events
+  - [ ] Performance validation and optimization
+  - [ ] Cross-browser and device testing
+  - [ ] Documentation and team training
 
 ## Executor's Feedback or Assistance Requests
 1. HubSpot integration is now complete with:
@@ -337,6 +416,35 @@ module.exports = {
      - Interactive icon selection with visual feedback
      - Dynamic content rendering with staggered bullet point animations
 
+5. **CURRENT REQUEST**: Google Tag Manager Implementation
+   - **Requirements**:
+     - Container ID: GTM-KZPJ7TS4
+     - Implement GTM head and body scripts in Next.js layout
+     - Set up GA4 Configuration tag with proper Measurement ID
+     - Configure basic event tracking (scroll depth, clicks, form submissions)
+     - Implement conversion tracking for business events
+     - Ensure performance impact < 100ms
+     - Cross-browser and device compatibility
+     - GDPR/CCPA compliance considerations
+   - **Status**: 🚧 IMPLEMENTATION IN PROGRESS - Branch: `gtm-implementation`
+   - **Technical Considerations**:
+     - Next.js App Router compatibility (layout.tsx implementation)
+     - Server-side rendering considerations
+     - Performance optimization with async loading
+     - Integration with existing HubSpot tracking
+     - Mobile-first responsive design compatibility
+     - Environment variable configuration for Measurement ID
+   - **Implementation Progress**:
+     - ✅ Git branch `gtm-implementation` created successfully
+     - ✅ GTM container code implemented in layout.tsx
+     - ✅ Head script (GTM-KZPJ7TS4) added with proper async loading
+     - ✅ Noscript iframe added for JavaScript-disabled users
+     - ✅ Next.js build successful with no errors
+     - ✅ Development server running for testing
+     - 🚧 **NEXT**: GTM workspace setup and GA4 configuration
+     - 🚧 **NEXT**: Event tracking implementation
+     - 🚧 **NEXT**: Performance validation
+
 ## Lessons
 1. When creating a Next.js project, ensure the project name follows npm naming conventions (lowercase)
 2. Always run `npm audit` after installing dependencies to check for vulnerabilities
@@ -377,4 +485,22 @@ module.exports = {
 - HUBSPOT_API_KEY
 - HUBSPOT_PORTAL_ID
 - GOOGLE_ANALYTICS_ID
-- NEXT_PUBLIC_SITE_URL 
+- NEXT_PUBLIC_SITE_URL
+- GA4_MEASUREMENT_ID (NEW - for GTM implementation)
+
+## GTM Implementation Summary
+**Current Status**: Planning phase complete - Ready to proceed with implementation
+**Container ID**: GTM-KZPJ7TS4
+**Next Steps**: 
+1. Create `gtm-implementation` branch
+2. Implement GTM scripts in layout.tsx
+3. Set up GTM workspace and GA4 configuration
+4. Deploy event tracking and conversion monitoring
+5. Performance validation and cross-browser testing
+
+**Key Benefits**:
+- Centralized tag management for all analytics and marketing tools
+- Reduced developer dependency for tag modifications
+- Comprehensive event tracking for business insights
+- Future-ready for marketing integrations (Google Ads, Facebook Pixel, LinkedIn)
+- GDPR/CCPA compliance capabilities 
