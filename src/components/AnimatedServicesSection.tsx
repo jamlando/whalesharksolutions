@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { trackServiceClick } from '@/types/gtm'
 
 // Water ripple effect component
 const WaterRipple = ({ children, onClick }: { children: React.ReactNode, onClick: () => void }) => {
@@ -237,6 +238,9 @@ export default function AnimatedServicesSection() {
             <WaterRipple key={service.id} onClick={() => {
               setPreviousService(selectedService)
               setSelectedService(service)
+              
+              // GTM Event Tracking - Service Interaction
+              trackServiceClick(service.title, service.id)
             }}>
               <div className="flex flex-col items-center justify-center h-[100px] sm:h-[160px] md:h-[200px] lg:h-[240px] pt-4 sm:pt-6 md:pt-8">
                 <div className="flex flex-col items-center justify-center w-full">

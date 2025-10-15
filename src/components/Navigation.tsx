@@ -3,6 +3,7 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { trackNavButtonClick } from '@/types/gtm'
 
 export default function Navigation() {
   return (
@@ -28,6 +29,10 @@ export default function Navigation() {
             <Link
               href="/signup"
               className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-white/40 hover:text-white/80 hover:bg-white/5 focus:outline-none focus:ring-1 focus:ring-white/30 transition-all duration-200"
+              onClick={() => {
+                // GTM Event Tracking - Navigation Button Click
+                trackNavButtonClick('Get Started', '/signup')
+              }}
             >
               Get Started
             </Link>

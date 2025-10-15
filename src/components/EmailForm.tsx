@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { trackEmailSignup } from '@/types/gtm'
 
 interface EmailFormProps {
   onSubmit: (email: string) => Promise<void>
@@ -37,6 +38,9 @@ export default function EmailForm({ onSubmit, successMessage }: EmailFormProps) 
       await onSubmit(email)
       setSuccess(true)
       setEmail('')
+      
+      // GTM Event Tracking - Email Signup Success
+      trackEmailSignup(window.location.pathname, true)
     } catch (err) {
       // Handle different error scenarios
       if (err instanceof Error) {
