@@ -12,6 +12,7 @@ export default function Footer() {
           width={356}
           height={182}
           unoptimized
+          loading="eager"
           className="h-12 w-auto"
         />
         <p className="text-sm text-[#D5E6EC]">© 2026 Whale Shark Solutions</p>

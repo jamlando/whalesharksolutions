@@ -81,6 +81,7 @@ export default function HomePage() {
             width={356}
             height={182}
             unoptimized
+            loading="eager"
             className="h-16 w-auto sm:h-20"
           />
           <p className="mt-3 text-sm font-medium tracking-wide text-[#D5E6EC]">
@@ -235,6 +236,7 @@ export default function HomePage() {
             alt="Taylor Larson, founder of Whale Shark Solutions"
             width={404}
             height={404}
+            loading="eager"
             className="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-[#02B3CE] md:h-52 md:w-52"
           />
           <div className="w-full text-left">
@@ -291,6 +293,7 @@ export default function HomePage() {
           fill
           sizes="100vw"
           quality={60}
+          loading="eager"
           className="object-cover object-[36%_40%]"
         />
         <div
