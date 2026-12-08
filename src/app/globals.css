@@ -99,9 +99,33 @@
   to { transform: translateX(-4%); }
 }
 
+.example-dot {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 9999px;
+  background: #02b3ce;
+  animation: example-dot 1s ease-in-out infinite;
+}
+
+.example-pop {
+  animation: example-pop 0.4s ease;
+}
+
+@keyframes example-dot {
+  0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes example-pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ocean-caustics,
-  .drift-shark {
+  .drift-shark,
+  .example-dot,
+  .example-pop {
     animation: none;
   }
 

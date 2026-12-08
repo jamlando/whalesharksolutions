@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import ContactForm from '@/components/ContactForm'
+import AgentExample from '@/components/marketing/AgentExample'
 import OceanLife from '@/components/marketing/OceanLife'
 import { AUDIT_EMAIL } from '@/lib/audit-mailto'
 
@@ -181,14 +182,7 @@ export default function HomePage() {
             </article>
           </div>
 
-          {/* Replace this panel with the walkthrough embed when the video is ready. */}
-          <div
-            data-demo-embed="rescheduling-agent"
-            className="mt-4 flex min-h-36 flex-col justify-center rounded-3xl border border-dashed border-[#02B3CE]/70 bg-[#02B3CE]/10 px-5 py-6 sm:px-6"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#02B3CE]">Demo</p>
-            <p className="mt-2 text-lg font-semibold text-white">Walkthrough coming soon.</p>
-          </div>
+          <AgentExample />
         </div>
       </section>
 
@@ -213,14 +207,25 @@ export default function HomePage() {
 
       <section id="founder" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 md:flex-row md:items-start md:gap-12">
-          <Image
-            src="/images/taylor-larson.webp"
-            alt="Taylor Larson, founder of Whale Shark Solutions"
-            width={404}
-            height={404}
-            loading="eager"
-            className="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-[#02B3CE] md:h-52 md:w-52"
-          />
+          <div className="flex shrink-0 flex-col items-center">
+            <Image
+              src="/images/taylor-larson.webp"
+              alt="Taylor Larson, founder of Whale Shark Solutions"
+              width={404}
+              height={404}
+              loading="eager"
+              className="h-40 w-40 rounded-full object-cover ring-4 ring-[#02B3CE] md:h-52 md:w-52"
+            />
+            <Image
+              src="/images/wSharkWhiteTransparentv1.svg"
+              alt="Whale Shark Solutions"
+              width={356}
+              height={182}
+              unoptimized
+              loading="eager"
+              className="mt-4 h-auto w-36 md:mt-5 md:w-48"
+            />
+          </div>
           <div className="w-full text-left">
             <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">Meet the founder</h2>
             <div className="mx-auto mt-4 flex w-full max-w-xl items-center gap-4 rounded-2xl bg-[#02B3CE] px-4 py-4 text-left text-[#002D40] md:mx-0 md:max-w-none">
