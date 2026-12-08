@@ -8,34 +8,173 @@
     --foreground: 222.2 84% 4.9%;
   }
 
-  body {
-    @apply min-h-screen text-white relative;
-    background-image: url('/images/backgrounds/ocean-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    font-family: var(--font-montserrat), 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    font-weight: 200;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* Overlay gradient to maintain brand colors and readability */
-  body::before {
-    content: '';
-    @apply absolute inset-0;
-    background: linear-gradient(
-      to bottom right,
-      rgba(0, 45, 64, 0.85),  /* whale-secondary-dark with opacity */
-      rgba(0, 142, 176, 0.75), /* whale-secondary-deep with opacity */
-      rgba(2, 179, 206, 0.65)  /* whale-secondary-light with opacity */
-    );
-    z-index: 0;
+  body {
+    @apply min-h-screen bg-whale-secondary-dark font-sans text-white antialiased;
+    font-weight: 400;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.ocean-rays {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(104deg, transparent 8%, rgba(214, 247, 255, 0.22) 16%, transparent 26%),
+    linear-gradient(116deg, transparent 34%, rgba(2, 179, 206, 0.28) 44%, transparent 54%),
+    linear-gradient(84deg, transparent 62%, rgba(255, 255, 255, 0.14) 72%, transparent 82%);
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 78%, transparent 100%);
+  pointer-events: none;
+}
+
+.ocean-caustics {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 70%;
+  background:
+    radial-gradient(ellipse at 22% 60%, rgba(186, 244, 255, 0.28), transparent 46%),
+    radial-gradient(ellipse at 58% 80%, rgba(2, 179, 206, 0.22), transparent 48%),
+    radial-gradient(ellipse at 84% 40%, rgba(255, 255, 255, 0.16), transparent 42%);
+  mix-blend-mode: screen;
+  animation: caustic-shift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.shark-glyph {
+  display: block;
+  background-color: #f99f81;
+  -webkit-mask: url('/images/Icons8/icons8-sharkBW-100.png') center / contain no-repeat;
+  mask: url('/images/Icons8/icons8-sharkBW-100.png') center / contain no-repeat;
+}
+
+.drift-shark {
+  position: absolute;
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: #d7f4fb;
+  opacity: 0.09;
+  animation: drift-shark 52s linear infinite;
+}
+
+.drift-b {
+  top: 46%;
+  width: 3rem;
+  height: 3rem;
+  opacity: 0.07;
+  animation-duration: 68s;
+  animation-delay: -24s;
+}
+
+.drift-c {
+  top: 72%;
+  width: 5.5rem;
+  height: 5.5rem;
+  opacity: 0.06;
+  animation-duration: 60s;
+  animation-delay: -40s;
+}
+
+.drift-a {
+  top: 22%;
+}
+
+@keyframes drift-shark {
+  from { transform: translateX(-20vw) scaleX(-1); }
+  to { transform: translateX(110vw) scaleX(-1); }
+}
+
+@keyframes caustic-shift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-4%); }
+}
+
+.flow-link {
+  position: relative;
+  align-self: center;
+  width: 2px;
+  height: 1rem;
+  border-radius: 999px;
+  background: rgba(2, 179, 206, 0.55);
+}
+
+.flow-pulse {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 999px;
+  background: #f99f81;
+  box-shadow: 0 0 6px 1px rgba(2, 179, 206, 0.85);
+  opacity: 0;
+}
+
+.is-live .flow-pulse {
+  animation: flow-y 1.7s ease-in-out infinite;
+}
+
+.is-live .flow-pulse.flow-d1 { animation-delay: 0.4s; }
+.is-live .flow-pulse.flow-d2 { animation-delay: 0.8s; }
+
+@keyframes flow-y {
+  0% { transform: translateY(0); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateY(0.65rem); opacity: 0; }
+}
+
+@keyframes flow-x {
+  0% { transform: translateX(0); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateX(1.35rem); opacity: 0; }
+}
+
+@media (min-width: 1024px) {
+  .flow-link {
+    width: 1.75rem;
+    height: 2px;
+  }
+
+  .flow-pulse {
+    top: 50%;
+    left: 0;
+    margin-top: -3px;
+    margin-left: 0;
+  }
+
+  .is-live .flow-pulse {
+    animation-name: flow-x;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean-caustics,
+  .drift-shark,
+  .flow-pulse {
+    animation: none;
+  }
+
+  .drift-a { left: 6%; transform: none; }
+  .drift-b { left: 72%; transform: none; }
+  .drift-c { left: 18%; transform: none; }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-whale-primary text-white px-6 py-2 rounded-lg hover:opacity-90 transition-opacity;
+    @apply bg-whale-primary text-whale-secondary-dark px-6 py-2 rounded-lg hover:opacity-90 transition-opacity;
   }
   
   .btn-secondary {

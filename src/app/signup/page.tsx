@@ -91,7 +91,7 @@ export default function SignupPage() {
             </h1>
 
             <p className="text-lg text-white/90 mb-8 max-w-md mx-auto">
-              Join our community and discover how Whale Shark Solutions can transform your business with our gentle approach to software development.
+              Custom AI agents for teams on Microsoft 365, built in the tools you already use.
             </p>
 
             <EmailForm onSubmit={handleSubmit} successMessage={successMessage} />

@@ -75,3 +75,12 @@ export const trackEmailSignup = (formLocation: string, success: boolean = true) 
     success
   } as EmailSignupEvent);
 };
+
+export const trackAuditRequest = () => {
+  pushToDataLayer({
+    event: 'audit_request',
+    form_location: 'contact',
+    method: 'mailto',
+    page_location: window.location.href,
+  });
+};

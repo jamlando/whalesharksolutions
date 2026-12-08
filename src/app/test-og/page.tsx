@@ -10,8 +10,8 @@ export default function TestOGPage() {
         <div className="bg-gray-50 p-4 rounded">
           <h2 className="font-semibold mb-2">Expected Open Graph Data:</h2>
           <ul className="text-sm space-y-1">
-            <li><strong>Title:</strong> Whale Shark Solutions</li>
-            <li><strong>Description:</strong> Streamlining workflows and boosting team productivity...</li>
+            <li><strong>Title:</strong> AI Agents for Small Businesses | Whale Shark Solutions</li>
+            <li><strong>Description:</strong> Custom AI agents that take busywork off your team, built on Microsoft 365, Claude, and Grok Bot. Book a free workflow audit.</li>
             <li><strong>Image:</strong> /images/wsMainDark.png</li>
             <li><strong>URL:</strong> https://whalesharksolutions.com</li>
           </ul>
