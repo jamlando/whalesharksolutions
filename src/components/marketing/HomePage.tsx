@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import ContactForm from '@/components/ContactForm'
+import OceanLife from '@/components/marketing/OceanLife'
 import { AUDIT_EMAIL } from '@/lib/audit-mailto'
 
 const tools = [
@@ -49,8 +50,16 @@ const oceanPhoto = '/images/backgrounds/jeremiah-del-mar-0lgdsiAdg3k-unsplash.jp
 
 export default function HomePage() {
   return (
-    <div className="bg-[#002D40] text-white">
+    <div
+      id="page-ocean"
+      className="relative overflow-x-hidden bg-[linear-gradient(180deg,#02607a_0%,#015066_16%,#014058_34%,#013246_52%,#012838_70%,#002D40_86%,#001c28_100%)] text-white"
+    >
+      <OceanLife />
       <section className="relative overflow-hidden px-5 pb-72 pt-24 md:px-8 md:pb-80 md:pt-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-64 bg-gradient-to-b from-[#002D40]/70 to-transparent"
+        />
         <div className="absolute inset-x-0 bottom-0 top-auto h-[22rem] md:h-[26rem]">
           <Image
             src={oceanPhoto}
@@ -62,8 +71,10 @@ export default function HomePage() {
             className="object-cover object-[40%_42%] md:object-[22%_38%]"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#002D40] from-30% via-[#002D40]/30 via-60% to-[#002D40]/65" />
+          <div aria-hidden="true" className="ocean-rays" />
+          <div aria-hidden="true" className="ocean-caustics" />
         </div>
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
+        <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
           <Image
             src="/images/wSharkWhiteTransparentv1.svg"
             alt="Whale Shark Solutions"
@@ -125,14 +136,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="what-we-build" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
-        <div className="mx-auto max-w-5xl">
+      <section id="what-we-build" className="relative scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#02B3CE]/12 via-transparent to-[#008EB0]/10"
+        />
+        <div className="relative mx-auto max-w-5xl">
           <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
             Agents that work inside your tools.
           </h2>
           <div className="mt-6 grid gap-4">
             {tools.filter((tool) => tool.lead).map((tool) => (
-              <article key={tool.title} className="rounded-3xl bg-[#02B3CE] p-6 text-[#002D40] sm:p-8">
+              <article key={tool.title} data-swim className="cursor-pointer rounded-3xl bg-[#02B3CE] p-6 text-[#002D40] sm:p-8">
                 <h3 className="flex items-center gap-2.5 text-2xl font-semibold md:text-3xl">
                   <span aria-hidden="true" className="inline-block h-3 w-3 rotate-45 bg-[#002D40]" />
                   {tool.title}
@@ -142,7 +157,7 @@ export default function HomePage() {
             ))}
             <div className="grid gap-4 md:grid-cols-2">
               {tools.filter((tool) => !tool.lead).map((tool) => (
-                <article key={tool.title} className="rounded-3xl border border-[#02B3CE]/40 bg-white/[0.03] p-5 sm:p-6">
+                <article key={tool.title} data-swim className="cursor-pointer rounded-3xl border border-[#02B3CE]/40 bg-[#002D40]/90 p-5 sm:p-6">
                   <h3 className="flex items-center gap-2 text-lg font-semibold text-[#02B3CE]">
                     <span aria-hidden="true" className="inline-block h-2 w-2 rotate-45 bg-[#F99F81]" />
                     {tool.title}
@@ -155,8 +170,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="example" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
-        <div className="mx-auto max-w-5xl">
+      <section id="example" className="relative scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#008EB0]/10 to-[#002D40]/25"
+        />
+        <div className="relative mx-auto max-w-5xl">
           <p className="inline-flex rounded-full border border-[#F99F81] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#F99F81]">
             Example
           </p>
@@ -165,13 +184,13 @@ export default function HomePage() {
           </h2>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <article className="rounded-3xl border border-[#02B3CE]/40 p-5 sm:p-6">
+            <article data-swim className="cursor-pointer rounded-3xl border border-[#02B3CE]/40 bg-[#002D40]/90 p-5 sm:p-6">
               <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#F99F81]">Before</h3>
               <p className="mt-3 text-base leading-relaxed text-white">
                 The front desk spends hours calling patients to fill last-minute cancellations.
               </p>
             </article>
-            <article className="rounded-3xl bg-[#02B3CE] p-5 text-[#002D40] sm:p-6">
+            <article data-swim className="cursor-pointer rounded-3xl bg-[#02B3CE] p-5 text-[#002D40] sm:p-6">
               <h3 className="text-sm font-semibold uppercase tracking-[0.14em]">After</h3>
               <p className="mt-3 text-base font-medium leading-relaxed">
                 The agent texts the waitlist, books the open slot, and updates the calendar. Staff just approves.
@@ -190,16 +209,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="how-to-start" className="relative scroll-mt-20 overflow-hidden px-5 py-14 md:px-8 md:py-16">
+      <section id="how-to-start" className="relative scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#015C72] via-[#005972] to-[#002D40]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#008EB0]/30 via-[#008EB0]/12 to-transparent"
         />
         <div className="relative mx-auto max-w-5xl">
           <h2 className="sr-only">How to start</h2>
           <ol className="grid gap-8 md:grid-cols-3 md:gap-6">
             {steps.map((step) => (
-              <li key={step.n} className="border-t-2 border-[#02B3CE] pt-4">
+              <li key={step.n} data-swim className="cursor-pointer border-t-2 border-[#02B3CE] pt-4">
                 <p className="text-3xl font-semibold text-[#02B3CE]">{step.n}</p>
                 <h3 className="mt-2 text-lg font-semibold text-white">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#D5E6EC] sm:text-base">{step.body}</p>
@@ -236,9 +255,10 @@ export default function HomePage() {
               </p>
             </div>
             <p className="mt-4 text-base leading-relaxed text-[#D5E6EC]">
-              Taylor Larson spent 9 years as a product manager at WorkMarket, an ADP company, leading Scrum and Jira
-              adoption for 100+ engineers. This past year he led delivery of an enterprise intranet and a production AI
-              agent on Microsoft 365, live in SharePoint, Teams, and Copilot for employees across international offices.
+              Taylor Larson spent 9 years at WorkMarket, an ADP company, as a member of the founding product team,
+              leading the Find, Verify, Manage, Pay, Rate flow that made WorkMarket successful. This past year he led
+              delivery of an enterprise intranet and a production AI agent on Microsoft 365, live in SharePoint, Teams,
+              and Copilot for employees across international offices.
             </p>
             <div className="mt-4 text-left">
               <p className="text-sm font-semibold text-[#02B3CE]">Recent work</p>
@@ -283,14 +303,17 @@ export default function HomePage() {
             <p className="mt-3 max-w-md text-base leading-relaxed text-[#D5E6EC]">
               Tell us the busywork that bugs you most. We&apos;ll reply within one business day.
             </p>
+            <p className="mt-3 text-base text-[#D5E6EC]">
+              Or email{' '}
+              <a
+                href={`mailto:${AUDIT_EMAIL}`}
+                className="font-semibold text-[#02B3CE] underline decoration-[#02B3CE] underline-offset-4"
+              >
+                {AUDIT_EMAIL}
+              </a>
+            </p>
           </div>
           <ContactForm />
-          <a
-            href={`mailto:${AUDIT_EMAIL}`}
-            className="inline-flex text-base font-semibold text-[#02B3CE] underline decoration-[#02B3CE] underline-offset-4 md:col-span-2"
-          >
-            {AUDIT_EMAIL}
-          </a>
         </div>
       </section>
     </div>

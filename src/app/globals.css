@@ -24,6 +24,92 @@
   }
 }
 
+.ocean-rays {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(104deg, transparent 8%, rgba(214, 247, 255, 0.22) 16%, transparent 26%),
+    linear-gradient(116deg, transparent 34%, rgba(2, 179, 206, 0.28) 44%, transparent 54%),
+    linear-gradient(84deg, transparent 62%, rgba(255, 255, 255, 0.14) 72%, transparent 82%);
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 78%, transparent 100%);
+  pointer-events: none;
+}
+
+.ocean-caustics {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 70%;
+  background:
+    radial-gradient(ellipse at 22% 60%, rgba(186, 244, 255, 0.28), transparent 46%),
+    radial-gradient(ellipse at 58% 80%, rgba(2, 179, 206, 0.22), transparent 48%),
+    radial-gradient(ellipse at 84% 40%, rgba(255, 255, 255, 0.16), transparent 42%);
+  mix-blend-mode: screen;
+  animation: caustic-shift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.shark-glyph {
+  display: block;
+  background-color: #f99f81;
+  -webkit-mask: url('/images/Icons8/icons8-sharkBW-100.png') center / contain no-repeat;
+  mask: url('/images/Icons8/icons8-sharkBW-100.png') center / contain no-repeat;
+}
+
+.drift-shark {
+  position: absolute;
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: #d7f4fb;
+  opacity: 0.09;
+  animation: drift-shark 52s linear infinite;
+}
+
+.drift-b {
+  top: 46%;
+  width: 3rem;
+  height: 3rem;
+  opacity: 0.07;
+  animation-duration: 68s;
+  animation-delay: -24s;
+}
+
+.drift-c {
+  top: 72%;
+  width: 5.5rem;
+  height: 5.5rem;
+  opacity: 0.06;
+  animation-duration: 60s;
+  animation-delay: -40s;
+}
+
+.drift-a {
+  top: 22%;
+}
+
+@keyframes drift-shark {
+  from { transform: translateX(-20vw) scaleX(-1); }
+  to { transform: translateX(110vw) scaleX(-1); }
+}
+
+@keyframes caustic-shift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-4%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean-caustics,
+  .drift-shark {
+    animation: none;
+  }
+
+  .drift-a { left: 6%; transform: none; }
+  .drift-b { left: 72%; transform: none; }
+  .drift-c { left: 18%; transform: none; }
+}
+
 @layer components {
   .btn-primary {
     @apply bg-whale-primary text-whale-secondary-dark px-6 py-2 rounded-lg hover:opacity-90 transition-opacity;
