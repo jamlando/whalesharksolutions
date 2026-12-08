@@ -120,24 +120,6 @@ export default function HomePage() {
               See how it works
             </a>
           </div>
-
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <li>
-              <span className="inline-flex rounded-full bg-[#02B3CE] px-4 py-1.5 text-sm font-semibold text-[#002D40]">
-                Scheduling
-              </span>
-            </li>
-            <li>
-              <span className="inline-flex rounded-full border border-[#02B3CE] px-4 py-1.5 text-sm font-semibold text-white">
-                Follow-ups
-              </span>
-            </li>
-            <li>
-              <span className="inline-flex rounded-full border border-[#02B3CE] px-4 py-1.5 text-sm font-semibold text-white">
-                Paperwork
-              </span>
-            </li>
-          </ul>
         </div>
       </section>
 
