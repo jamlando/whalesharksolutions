@@ -45,41 +45,30 @@ const recentWork = [
   'Salesforce, Power Platform, and Azure integrations',
 ]
 
-function Ripples() {
-  return (
-    <svg
-      className="pointer-events-none absolute -right-[18%] -top-16 h-[36rem] w-[36rem] md:h-[44rem] md:w-[44rem]"
-      viewBox="0 0 700 700"
-      fill="none"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 7 }, (_, index) => (
-        <circle
-          key={index}
-          cx="430"
-          cy="210"
-          r={60 + index * 55}
-          stroke="#02B3CE"
-          strokeOpacity={0.22 - index * 0.02}
-          strokeWidth="1.25"
-        />
-      ))}
-    </svg>
-  )
-}
+const oceanPhoto = '/images/backgrounds/jeremiah-del-mar-0lgdsiAdg3k-unsplash.jpg'
 
 export default function HomePage() {
   return (
-    <div className="bg-[#002D40] bg-[radial-gradient(ellipse_at_top_right,rgba(2,179,206,0.16),transparent_52%)] text-white">
-      <section className="relative overflow-hidden px-5 pb-14 pt-24 md:px-8 md:pb-20 md:pt-28">
-        <Ripples />
+    <div className="bg-[#002D40] text-white">
+      <section className="relative overflow-hidden px-5 pb-72 pt-24 md:px-8 md:pb-80 md:pt-28">
+        <div className="absolute inset-x-0 bottom-0 top-auto h-[22rem] md:h-[26rem]">
+          <Image
+            src={oceanPhoto}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            quality={70}
+            className="object-cover object-[40%_42%] md:object-[22%_38%]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#002D40] from-30% via-[#002D40]/30 via-60% to-[#002D40]/65" />
+        </div>
         <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
           <Image
             src="/images/wSharkWhiteTransparentv1.svg"
             alt="Whale Shark Solutions"
             width={356}
             height={182}
-            priority
             unoptimized
             className="h-16 w-auto sm:h-20"
           />
@@ -201,8 +190,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="how-to-start" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
-        <div className="mx-auto max-w-5xl">
+      <section id="how-to-start" className="relative scroll-mt-20 overflow-hidden px-5 py-14 md:px-8 md:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#015C72] via-[#005972] to-[#002D40]"
+        />
+        <div className="relative mx-auto max-w-5xl">
           <h2 className="sr-only">How to start</h2>
           <ol className="grid gap-8 md:grid-cols-3 md:gap-6">
             {steps.map((step) => (
@@ -271,8 +264,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:items-start md:gap-10">
+      <section id="contact" className="relative scroll-mt-20 overflow-hidden px-5 py-14 md:px-8 md:py-16">
+        <Image
+          src={oceanPhoto}
+          alt=""
+          fill
+          sizes="100vw"
+          quality={60}
+          className="object-cover object-[36%_40%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#002D40]/90 via-[#002D40]/72 to-[#002D40]/84 md:bg-gradient-to-r md:from-[#002D40]/92 md:via-[#002D40]/70 md:to-[#002D40]/82"
+        />
+        <div className="relative mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:items-start md:gap-10">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">Book a free audit</h2>
             <p className="mt-3 max-w-md text-base leading-relaxed text-[#D5E6EC]">
