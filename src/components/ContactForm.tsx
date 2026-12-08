@@ -1,20 +1,23 @@
 'use client'
 
 import React, { useState } from 'react'
-import { buildAuditMailto } from '@/lib/audit-mailto'
+import { AUDIT_EMAIL } from '@/lib/audit-mailto'
 import { trackAuditRequest } from '@/types/gtm'
 
 const inputClass =
   'w-full rounded-xl border border-[#002D40]/15 bg-white px-4 py-3 text-base text-[#002D40] outline-none transition focus:border-[#02B3CE] focus:ring-2 focus:ring-[#02B3CE]'
+
+const SUCCESS_MESSAGE = "Thank you! I'll get back to you within one business day."
 
 export default function ContactForm() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [busywork, setBusywork] = useState('')
   const [errors, setErrors] = useState<{ name?: string; email?: string; busywork?: string }>({})
-  const [draftHref, setDraftHref] = useState<string | null>(null)
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [serverError, setServerError] = useState('')
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     const nextErrors: { name?: string; email?: string; busywork?: string } = {}
@@ -24,18 +27,50 @@ export default function ContactForm() {
 
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
-      setDraftHref(null)
+      setStatus('idle')
+      setServerError('')
       return
     }
 
-    const href = buildAuditMailto(name, email, busywork)
-    setDraftHref(href)
-    trackAuditRequest()
-    window.location.href = href
+    setStatus('loading')
+    setServerError('')
+
+    const fax = String(new FormData(event.currentTarget).get('fax') || '')
+
+    try {
+      const response = await fetch('/api/audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          note: busywork.trim(),
+          fax,
+        }),
+      })
+
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as { error?: string } | null
+        setServerError(body?.error || 'We could not send your note just now.')
+        setStatus('error')
+        return
+      }
+
+      trackAuditRequest()
+      setStatus('success')
+    } catch {
+      setServerError('We could not send your note just now.')
+      setStatus('error')
+    }
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="rounded-3xl bg-white p-5 text-[#002D40] shadow-xl sm:p-7">
+    <form noValidate onSubmit={handleSubmit} className="relative rounded-3xl bg-white p-5 text-[#002D40] shadow-xl sm:p-7">
+      <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="audit-fax">Fax</label>
+        <input id="audit-fax" name="fax" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
+
       <div className="grid gap-4">
         <div>
           <label htmlFor="audit-name" className="mb-1.5 block text-sm font-semibold">
@@ -46,6 +81,7 @@ export default function ContactForm() {
             name="name"
             type="text"
             autoComplete="name"
+            maxLength={200}
             value={name}
             onChange={(event) => setName(event.target.value)}
             aria-invalid={errors.name ? true : undefined}
@@ -68,6 +104,7 @@ export default function ContactForm() {
             name="email"
             type="email"
             autoComplete="email"
+            maxLength={254}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             aria-invalid={errors.email ? true : undefined}
@@ -89,6 +126,7 @@ export default function ContactForm() {
             id="audit-busywork"
             name="busywork"
             rows={4}
+            maxLength={5000}
             value={busywork}
             onChange={(event) => setBusywork(event.target.value)}
             aria-invalid={errors.busywork ? true : undefined}
@@ -105,17 +143,26 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#02B3CE] px-6 py-3.5 text-base font-semibold text-[#002D40] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81]"
+        disabled={status === 'loading'}
+        aria-busy={status === 'loading'}
+        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#02B3CE] px-6 py-3.5 text-base font-semibold text-[#002D40] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81] disabled:cursor-not-allowed disabled:opacity-70"
       >
-        Book my audit
+        {status === 'loading' ? 'Sending...' : 'Book my audit'}
       </button>
 
-      {draftHref && (
-        <p className="mt-4 text-sm leading-relaxed text-[#002D40]" role="status">
-          Your email draft is ready. Send it and we will reply within one business day.{' '}
-          <a href={draftHref} data-audit-draft className="font-semibold text-[#008EB0] underline underline-offset-2">
-            Open the email draft
+      {status === 'success' && (
+        <p className="mt-4 text-sm font-medium leading-relaxed text-[#002D40]" role="status">
+          {SUCCESS_MESSAGE}
+        </p>
+      )}
+
+      {status === 'error' && (
+        <p className="mt-4 text-sm leading-relaxed text-[#9B1C1C]" role="alert">
+          {serverError} Or email{' '}
+          <a href={`mailto:${AUDIT_EMAIL}`} className="font-semibold underline underline-offset-2">
+            {AUDIT_EMAIL}
           </a>
+          .
         </p>
       )}
     </form>
