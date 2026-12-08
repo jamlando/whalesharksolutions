@@ -1,7 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import ContactForm from '@/components/ContactForm'
-import AgentExample from '@/components/marketing/AgentExample'
+import AgentFlow from '@/components/marketing/AgentFlow'
 import OceanLife from '@/components/marketing/OceanLife'
 import { AUDIT_EMAIL } from '@/lib/audit-mailto'
 
@@ -182,7 +182,7 @@ export default function HomePage() {
             </article>
           </div>
 
-          <AgentExample />
+          <AgentFlow />
         </div>
       </section>
 
