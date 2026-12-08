@@ -55,27 +55,28 @@ export default function HomePage() {
       className="relative overflow-x-hidden bg-[linear-gradient(180deg,#02607a_0%,#015066_16%,#014058_34%,#013246_52%,#012838_70%,#002D40_86%,#001c28_100%)] text-white"
     >
       <OceanLife />
-      <section className="relative min-h-[1500px] overflow-hidden px-5 pb-36 pt-24 md:min-h-[1540px] md:px-8 md:pb-48 md:pt-28">
+      <section className="relative min-h-[800px] overflow-hidden px-5 pb-6 pt-24 sm:min-h-[840px] md:px-8 md:pb-8 md:pt-28 min-[1700px]:min-h-[50vw]">
         <Image
           src={oceanPhoto}
           alt=""
-          fill
+          width={4000}
+          height={3000}
           priority
           sizes="100vw"
           quality={75}
-          className="object-cover object-[center_18%] md:object-[center_22%]"
+          className="pointer-events-none absolute top-0 !h-auto !max-w-none left-[-440px] !w-[1640px] sm:left-[-240px] sm:!w-[1760px] min-[1280px]:left-1/2 min-[1280px]:-translate-x-1/2 min-[1700px]:left-0 min-[1700px]:!w-full min-[1700px]:translate-x-0"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,45,64,0.84)_0%,rgba(0,45,64,0.8)_30%,rgba(0,45,64,0.55)_52%,rgba(0,45,64,0.28)_74%,rgba(0,45,64,0.2)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,45,64,0.84)_0%,rgba(0,45,64,0.8)_28%,rgba(0,45,64,0.5)_55%,rgba(0,45,64,0.28)_78%,rgba(0,45,64,0.2)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(ellipse_at_center,rgba(0,45,64,0.5)_0%,rgba(0,45,64,0.16)_58%,transparent_74%)]"
+          className="absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(ellipse_at_center,rgba(0,45,64,0.5)_0%,rgba(0,45,64,0.16)_58%,transparent_74%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-80 bg-[linear-gradient(180deg,transparent_0%,rgba(1,48,68,0.2)_28%,rgba(1,48,68,0.7)_64%,#013044_100%)]"
+          className="absolute inset-x-0 bottom-0 h-16 bg-[linear-gradient(180deg,transparent_0%,rgba(1,48,68,0.45)_42%,#013044_100%)]"
         />
         <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
           <Image
@@ -140,7 +141,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="what-we-build" className="relative scroll-mt-20 bg-[linear-gradient(180deg,#013044_0%,#013044_22%,rgba(1,48,68,0)_52%)] px-5 py-14 md:px-8 md:py-16">
+      <section id="what-we-build" className="relative scroll-mt-20 bg-[linear-gradient(180deg,#013044_0%,#013044_18%,rgba(1,48,68,0)_48%)] px-5 pb-14 pt-6 md:px-8 md:pb-16 md:pt-8">
         <div className="relative mx-auto max-w-5xl">
           <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
             Agents that work inside your tools.
