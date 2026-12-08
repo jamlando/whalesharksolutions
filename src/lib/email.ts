@@ -2,8 +2,11 @@ import { Resend } from 'resend';
 import fs from 'fs';
 import path from 'path';
 
-// Initialize Resend client
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend() {
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) return null
+  return new Resend(apiKey)
+}
 
 // Utility function to get base64 encoded logo
 function getBase64Logo() {
@@ -44,7 +47,8 @@ function getBase64Logo() {
 }
 
 export async function sendWelcomeEmail(email: string) {
-  if (!process.env.RESEND_API_KEY) {
+  const resend = getResend()
+  if (!resend) {
     console.warn('RESEND_API_KEY is not set. Welcome email will not be sent.');
     return;
   }

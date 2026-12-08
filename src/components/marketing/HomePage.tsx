@@ -1,0 +1,293 @@
+import React from 'react'
+import Image from 'next/image'
+import ContactForm from '@/components/ContactForm'
+import { AUDIT_EMAIL } from '@/lib/audit-mailto'
+
+const tools = [
+  {
+    title: 'Microsoft 365',
+    body: 'Copilot Studio agents in Teams and SharePoint that answer from your own documents, plus Power Automate flows that handle the handoffs.',
+    lead: true,
+  },
+  {
+    title: 'Claude',
+    body: 'Read, summarize, and draft like a sharp assistant, with your rules built in.',
+    lead: false,
+  },
+  {
+    title: 'Grok Bot',
+    body: 'Personal AI assistants for owners and teams that handle email, scheduling, and research.',
+    lead: false,
+  },
+]
+
+const steps = [
+  {
+    n: '01',
+    title: 'Free workflow audit',
+    body: 'A 30-minute call to find the busywork worth automating.',
+  },
+  {
+    n: '02',
+    title: 'One-agent pilot',
+    body: 'One agent, built and live in about 30 days. Priced per project.',
+  },
+  {
+    n: '03',
+    title: 'Run and improve',
+    body: 'We host it, watch it, and make it better as you grow.',
+  },
+]
+
+const recentWork = [
+  'Production AI agent grounded in company SharePoint content',
+  'Live in Teams, SharePoint, and Microsoft 365 Copilot',
+  'Salesforce, Power Platform, and Azure integrations',
+]
+
+function Ripples() {
+  return (
+    <svg
+      className="pointer-events-none absolute -right-[18%] -top-16 h-[36rem] w-[36rem] md:h-[44rem] md:w-[44rem]"
+      viewBox="0 0 700 700"
+      fill="none"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 7 }, (_, index) => (
+        <circle
+          key={index}
+          cx="430"
+          cy="210"
+          r={60 + index * 55}
+          stroke="#02B3CE"
+          strokeOpacity={0.22 - index * 0.02}
+          strokeWidth="1.25"
+        />
+      ))}
+    </svg>
+  )
+}
+
+export default function HomePage() {
+  return (
+    <div className="bg-[#002D40] bg-[radial-gradient(ellipse_at_top_right,rgba(2,179,206,0.16),transparent_52%)] text-white">
+      <section className="relative overflow-hidden px-5 pb-14 pt-24 md:px-8 md:pb-20 md:pt-28">
+        <Ripples />
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
+          <Image
+            src="/images/wSharkWhiteTransparentv1.svg"
+            alt="Whale Shark Solutions"
+            width={356}
+            height={182}
+            priority
+            unoptimized
+            className="h-16 w-auto sm:h-20"
+          />
+          <p className="mt-3 text-sm font-medium tracking-wide text-[#D5E6EC]">
+            Gentle Giants of Software Solutions
+          </p>
+
+          <h1 className="mt-8 flex max-w-4xl flex-col items-center">
+            <span className="flex items-center justify-center gap-2.5 text-[1.7rem] font-semibold leading-none text-[#02B3CE] sm:gap-3 sm:text-4xl md:text-5xl lg:text-6xl">
+              <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rotate-45 bg-[#02B3CE] sm:h-3.5 sm:w-3.5" />
+              AI agents that take
+            </span>
+            <span className="mt-4 w-fit max-w-full text-balance rounded-[2rem] border-2 border-[#02B3CE] px-4 py-3 text-[1.65rem] font-semibold leading-tight text-white sm:rounded-full sm:px-8 sm:text-4xl lg:px-10 lg:text-6xl">
+              busywork off your team.
+            </span>
+          </h1>
+
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#D5E6EC] sm:text-lg">
+            Custom AI agents for teams on Microsoft 365, built in the tools you already use.
+          </p>
+
+          <div className="mt-8 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center rounded-full bg-[#02B3CE] px-6 py-3.5 text-base font-semibold text-[#002D40] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81]"
+            >
+              Book a free audit
+            </a>
+            <a
+              href="#how-to-start"
+              className="inline-flex items-center justify-center px-3 py-2 text-base font-semibold text-white underline decoration-[#02B3CE] decoration-2 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02B3CE]"
+            >
+              See how it works
+            </a>
+          </div>
+
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <li>
+              <span className="inline-flex rounded-full bg-[#02B3CE] px-4 py-1.5 text-sm font-semibold text-[#002D40]">
+                Scheduling
+              </span>
+            </li>
+            <li>
+              <span className="inline-flex rounded-full border border-[#02B3CE] px-4 py-1.5 text-sm font-semibold text-white">
+                Follow-ups
+              </span>
+            </li>
+            <li>
+              <span className="inline-flex rounded-full border border-[#02B3CE] px-4 py-1.5 text-sm font-semibold text-white">
+                Paperwork
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="what-we-build" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
+            Agents that work inside your tools.
+          </h2>
+          <div className="mt-6 grid gap-4">
+            {tools.filter((tool) => tool.lead).map((tool) => (
+              <article key={tool.title} className="rounded-3xl bg-[#02B3CE] p-6 text-[#002D40] sm:p-8">
+                <h3 className="flex items-center gap-2.5 text-2xl font-semibold md:text-3xl">
+                  <span aria-hidden="true" className="inline-block h-3 w-3 rotate-45 bg-[#002D40]" />
+                  {tool.title}
+                </h3>
+                <p className="mt-3 max-w-3xl text-base leading-relaxed md:text-lg">{tool.body}</p>
+              </article>
+            ))}
+            <div className="grid gap-4 md:grid-cols-2">
+              {tools.filter((tool) => !tool.lead).map((tool) => (
+                <article key={tool.title} className="rounded-3xl border border-[#02B3CE]/40 bg-white/[0.03] p-5 sm:p-6">
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-[#02B3CE]">
+                    <span aria-hidden="true" className="inline-block h-2 w-2 rotate-45 bg-[#F99F81]" />
+                    {tool.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#D5E6EC] sm:text-base">{tool.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="example" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
+        <div className="mx-auto max-w-5xl">
+          <p className="inline-flex rounded-full border border-[#F99F81] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#F99F81]">
+            Example
+          </p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-4xl">
+            Example: a dental office rescheduling agent
+          </h2>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <article className="rounded-3xl border border-[#02B3CE]/40 p-5 sm:p-6">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#F99F81]">Before</h3>
+              <p className="mt-3 text-base leading-relaxed text-white">
+                The front desk spends hours calling patients to fill last-minute cancellations.
+              </p>
+            </article>
+            <article className="rounded-3xl bg-[#02B3CE] p-5 text-[#002D40] sm:p-6">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.14em]">After</h3>
+              <p className="mt-3 text-base font-medium leading-relaxed">
+                The agent texts the waitlist, books the open slot, and updates the calendar. Staff just approves.
+              </p>
+            </article>
+          </div>
+
+          {/* Replace this panel with the walkthrough embed when the video is ready. */}
+          <div
+            data-demo-embed="rescheduling-agent"
+            className="mt-4 flex min-h-36 flex-col justify-center rounded-3xl border border-dashed border-[#02B3CE]/70 bg-[#02B3CE]/10 px-5 py-6 sm:px-6"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#02B3CE]">Demo</p>
+            <p className="mt-2 text-lg font-semibold text-white">Walkthrough coming soon.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-to-start" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="sr-only">How to start</h2>
+          <ol className="grid gap-8 md:grid-cols-3 md:gap-6">
+            {steps.map((step) => (
+              <li key={step.n} className="border-t-2 border-[#02B3CE] pt-4">
+                <p className="text-3xl font-semibold text-[#02B3CE]">{step.n}</p>
+                <h3 className="mt-2 text-lg font-semibold text-white">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#D5E6EC] sm:text-base">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="founder" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 md:flex-row md:items-start md:gap-12">
+          <Image
+            src="/images/taylor-larson.webp"
+            alt="Taylor Larson, founder of Whale Shark Solutions"
+            width={404}
+            height={404}
+            className="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-[#02B3CE] md:h-52 md:w-52"
+          />
+          <div className="w-full text-left">
+            <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">Meet the founder</h2>
+            <div className="mx-auto mt-4 flex w-full max-w-xl items-center gap-4 rounded-2xl bg-[#02B3CE] px-4 py-4 text-left text-[#002D40] md:mx-0 md:max-w-none">
+              <span
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#002D40] text-[#F99F81]"
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <circle cx="12" cy="12" r="8.25" />
+                  <path d="M8.2 12.3l2.4 2.4 5.2-5.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <p className="text-base font-semibold leading-snug sm:text-lg">
+                Claude Certified Associate, Foundations.
+                <span className="mt-0.5 block text-sm font-medium sm:text-base">Anthropic, 2026.</span>
+              </p>
+            </div>
+            <p className="mt-4 text-base leading-relaxed text-[#D5E6EC]">
+              Taylor Larson spent 9 years as a product manager at WorkMarket, an ADP company, leading Scrum and Jira
+              adoption for 100+ engineers. This past year he led delivery of an enterprise intranet and a production AI
+              agent on Microsoft 365, live in SharePoint, Teams, and Copilot for employees across international offices.
+            </p>
+            <div className="mt-4 text-left">
+              <p className="text-sm font-semibold text-[#02B3CE]">Recent work</p>
+              <ul className="mt-2 space-y-1 text-sm leading-snug text-[#D5E6EC]">
+                {recentWork.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span aria-hidden="true" className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-[#F99F81]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="websites" className="scroll-mt-20 px-5 py-6 md:px-8">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-white/10 px-5 py-4 md:flex md:items-baseline md:gap-4 md:py-5">
+          <h2 className="text-lg font-semibold text-white">We also build websites.</h2>
+          <p className="mt-1 text-sm leading-relaxed text-[#D5E6EC] md:mt-0">
+            Design, build, hosting, and updates for small businesses.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" className="scroll-mt-20 px-5 py-14 md:px-8 md:py-16">
+        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:items-start md:gap-10">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">Book a free audit</h2>
+            <p className="mt-3 max-w-md text-base leading-relaxed text-[#D5E6EC]">
+              Tell us the busywork that bugs you most. We&apos;ll reply within one business day.
+            </p>
+          </div>
+          <ContactForm />
+          <a
+            href={`mailto:${AUDIT_EMAIL}`}
+            className="inline-flex text-base font-semibold text-[#02B3CE] underline decoration-[#02B3CE] underline-offset-4 md:col-span-2"
+          >
+            {AUDIT_EMAIL}
+          </a>
+        </div>
+      </section>
+    </div>
+  )
+}

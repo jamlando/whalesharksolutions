@@ -8,34 +8,25 @@
     --foreground: 222.2 84% 4.9%;
   }
 
-  body {
-    @apply min-h-screen text-white relative;
-    background-image: url('/images/backgrounds/ocean-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    font-family: var(--font-montserrat), 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    font-weight: 200;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* Overlay gradient to maintain brand colors and readability */
-  body::before {
-    content: '';
-    @apply absolute inset-0;
-    background: linear-gradient(
-      to bottom right,
-      rgba(0, 45, 64, 0.85),  /* whale-secondary-dark with opacity */
-      rgba(0, 142, 176, 0.75), /* whale-secondary-deep with opacity */
-      rgba(2, 179, 206, 0.65)  /* whale-secondary-light with opacity */
-    );
-    z-index: 0;
+  body {
+    @apply min-h-screen bg-whale-secondary-dark font-sans text-white antialiased;
+    font-weight: 400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-whale-primary text-white px-6 py-2 rounded-lg hover:opacity-90 transition-opacity;
+    @apply bg-whale-primary text-whale-secondary-dark px-6 py-2 rounded-lg hover:opacity-90 transition-opacity;
   }
   
   .btn-secondary {
