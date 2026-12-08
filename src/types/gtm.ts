@@ -80,7 +80,7 @@ export const trackAuditRequest = () => {
   pushToDataLayer({
     event: 'audit_request',
     form_location: 'contact',
-    method: 'mailto',
+    method: 'form',
     page_location: window.location.href,
   });
 };

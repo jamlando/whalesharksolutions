@@ -122,4 +122,83 @@ export async function sendWelcomeEmail(email: string) {
     });
     throw error;
   }
-} 
+}
+
+export const AUDIT_FROM = 'Taylor at Whale Shark Solutions <taylor@whalesharksolutions.com>'
+export const AUDIT_TO = 'taylor@whalesharksolutions.com'
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+export function formatAuditTime(date: Date) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago',
+    weekday: 'short',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  }).format(date)
+}
+
+export async function sendAuditRequestEmail(input: {
+  name: string
+  email: string
+  note: string
+  company?: string
+  submittedAt: Date
+}) {
+  const resend = getResend()
+  if (!resend) {
+    throw new Error('RESEND_API_KEY is not set')
+  }
+
+  const when = formatAuditTime(input.submittedAt)
+  const text = [
+    `Name: ${input.name}`,
+    `Email: ${input.email}`,
+    ...(input.company ? [`Company: ${input.company}`] : []),
+    `Submitted: ${when}`,
+    '',
+    'What busywork bugs you most?',
+    input.note,
+  ].join('\n')
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #002D40;">
+      <h1 style="font-size: 20px; margin: 0 0 16px;">New audit request</h1>
+      <p style="margin: 0 0 8px;"><strong>Name:</strong> ${escapeHtml(input.name)}</p>
+      <p style="margin: 0 0 8px;"><strong>Email:</strong> ${escapeHtml(input.email)}</p>
+      ${input.company ? `<p style="margin: 0 0 8px;"><strong>Company:</strong> ${escapeHtml(input.company)}</p>` : ''}
+      <p style="margin: 0 0 16px;"><strong>Submitted:</strong> ${escapeHtml(when)}</p>
+      <h2 style="font-size: 16px; margin: 0 0 8px;">What busywork bugs you most?</h2>
+      <p style="margin: 0; white-space: pre-wrap;">${escapeHtml(input.note)}</p>
+    </div>
+  `
+
+  const { data, error } = await resend.emails.send({
+    from: AUDIT_FROM,
+    to: AUDIT_TO,
+    replyTo: input.email,
+    subject: `New audit request from ${input.name}`,
+    html,
+    text,
+  })
+
+  if (error) {
+    const message = error.message || 'Resend rejected the audit email'
+    console.error('Failed to send audit request:', { message, name: error.name })
+    throw new Error(message)
+  }
+
+  console.log('Audit request email sent:', { emailId: data?.id, timestamp: input.submittedAt.toISOString() })
+  return data
+}
