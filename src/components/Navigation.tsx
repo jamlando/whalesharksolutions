@@ -18,7 +18,7 @@ export default function Navigation() {
   }
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#002D40]">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/25 bg-transparent">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-6 md:px-8">
         <Link
           href="/"
