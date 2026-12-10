@@ -197,13 +197,20 @@ export default function HomePage() {
               Claude Certified Associate, Foundations
             </p>
             <p className="mt-1 text-sm leading-5 text-[#9BB8C4]">Anthropic, 2026</p>
-            <p className="mt-4 text-base leading-7 text-[#D5E6EC]">
-              Taylor Larson spent 9 years at WorkMarket, an ADP company, as a member of the founding product team who
-              led the Find, Verify, Manage, Pay, Rate flow that made WorkMarket successful. This past year he led
-              delivery of an enterprise intranet and a
-              production AI agent on Microsoft 365, live in SharePoint, Teams, and Copilot for employees across
-              international offices.
-            </p>
+            <div className="mt-4 space-y-4 text-base leading-7 text-[#D5E6EC]">
+              <p>I build AI agents that do real work inside the tools your team already uses.</p>
+              <p>
+                This year I led delivery of a production Microsoft 365 AI agent used across international offices.
+                It&apos;s live in SharePoint, Teams and Copilot, and connects to Salesforce and a custom intranet. I
+                also build Claude automations and agents for everyday workflows, and I&apos;m a Claude Certified
+                Associate.
+              </p>
+              <p>
+                Before that, I spent 11 years at WorkMarket (acquired by ADP) as a member of the founding product team.
+                I led the Find, Verify, Manage, Pay, Rate flow that made WorkMarket successful.
+              </p>
+              <p>Now I help small teams find the workflows worth automating, then build the agents to run them.</p>
+            </div>
             <div className="mt-6 text-left">
               <p className="text-sm font-medium text-[#9BB8C4]">Recent work</p>
               <ul className="mt-2 space-y-2 text-sm leading-5 text-[#D5E6EC]">
