@@ -55,7 +55,7 @@ export default function OceanLife() {
           left: spot ? spot.x : -120,
           top: spot ? spot.y : 320,
           opacity: spot ? 1 : 0,
-          filter: 'drop-shadow(0 0 10px rgba(249,159,129,0.85))',
+          filter: 'drop-shadow(0 2px 3px rgba(0, 20, 32, 0.45))',
         }}
       />
     </>

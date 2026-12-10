@@ -5,9 +5,9 @@ import { AUDIT_EMAIL } from '@/lib/audit-mailto'
 import { trackAuditRequest } from '@/types/gtm'
 
 const inputClass =
-  'w-full rounded-xl border border-[#002D40]/15 bg-white px-4 py-3 text-base text-[#002D40] outline-none transition focus:border-[#02B3CE] focus:ring-2 focus:ring-[#02B3CE]'
+  'w-full rounded-[10px] border border-[#002D40]/15 bg-white px-4 py-3 text-base text-[#002D40] outline-none transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#02B3CE] focus:ring-2 focus:ring-[#02B3CE]'
 
-const SUCCESS_MESSAGE = "Thank you! I'll get back to you within one business day."
+const SUCCESS_MESSAGE = "I'll get back to you within one business day."
 
 export default function ContactForm() {
   const [name, setName] = useState('')
@@ -65,7 +65,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="relative rounded-3xl bg-white p-5 text-[#002D40] shadow-xl sm:p-7">
+    <form noValidate onSubmit={handleSubmit} className="relative rounded-2xl bg-white p-6 text-[#002D40] shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
       <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor="audit-fax">Fax</label>
         <input id="audit-fax" name="fax" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
@@ -73,7 +73,7 @@ export default function ContactForm() {
 
       <div className="grid gap-4">
         <div>
-          <label htmlFor="audit-name" className="mb-1.5 block text-sm font-semibold">
+          <label htmlFor="audit-name" className="mb-2 block text-sm font-medium">
             Name
           </label>
           <input
@@ -89,14 +89,14 @@ export default function ContactForm() {
             className={inputClass}
           />
           {errors.name && (
-            <p id="audit-name-error" className="mt-1.5 text-sm font-medium text-[#9B1C1C]">
+            <p id="audit-name-error" className="mt-2 text-sm font-medium text-[#9B1C1C]">
               {errors.name}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="audit-email" className="mb-1.5 block text-sm font-semibold">
+          <label htmlFor="audit-email" className="mb-2 block text-sm font-medium">
             Email
           </label>
           <input
@@ -112,14 +112,14 @@ export default function ContactForm() {
             className={inputClass}
           />
           {errors.email && (
-            <p id="audit-email-error" className="mt-1.5 text-sm font-medium text-[#9B1C1C]">
+            <p id="audit-email-error" className="mt-2 text-sm font-medium text-[#9B1C1C]">
               {errors.email}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="audit-busywork" className="mb-1.5 block text-sm font-semibold">
+          <label htmlFor="audit-busywork" className="mb-2 block text-sm font-medium">
             What busywork bugs you most?
           </label>
           <textarea
@@ -134,7 +134,7 @@ export default function ContactForm() {
             className={inputClass}
           />
           {errors.busywork && (
-            <p id="audit-busywork-error" className="mt-1.5 text-sm font-medium text-[#9B1C1C]">
+            <p id="audit-busywork-error" className="mt-2 text-sm font-medium text-[#9B1C1C]">
               {errors.busywork}
             </p>
           )}
@@ -145,7 +145,7 @@ export default function ContactForm() {
         type="submit"
         disabled={status === 'loading'}
         aria-busy={status === 'loading'}
-        className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#02B3CE] px-6 py-3.5 text-base font-semibold text-[#002D40] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81] disabled:cursor-not-allowed disabled:opacity-70"
+        className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-[#02B3CE] px-5 text-base font-semibold text-[#002D40] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#02A3BA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {status === 'loading' ? 'Sending...' : 'Book my audit'}
       </button>
