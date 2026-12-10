@@ -18,8 +18,8 @@ export default function Navigation() {
   }
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#002D40]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-5 md:px-8">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/25 bg-transparent">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-6 md:px-8">
         <Link
           href="/"
           aria-label="Whale Shark Solutions"
@@ -38,7 +38,7 @@ export default function Navigation() {
         <a
           href="/#contact"
           onClick={handleAuditClick}
-          className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#02B3CE] px-3.5 py-2 text-sm font-semibold text-[#002D40] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81] sm:px-5"
+          className="inline-flex h-9 shrink-0 items-center justify-center rounded-[10px] bg-[#02B3CE] px-3 text-sm font-semibold text-[#002D40] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#02A3BA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81] active:scale-[0.98] sm:px-4"
         >
           Book a free audit
         </a>
