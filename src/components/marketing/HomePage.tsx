@@ -198,8 +198,9 @@ export default function HomePage() {
             </p>
             <p className="mt-1 text-sm leading-5 text-[#9BB8C4]">Anthropic, 2026</p>
             <p className="mt-4 text-base leading-7 text-[#D5E6EC]">
-              Taylor Larson spent 9 years at WorkMarket, an ADP company, on the founding product team, leading the
-              Find, Verify, Manage, Pay, Rate flow. This past year he led delivery of an enterprise intranet and a
+              Taylor Larson spent 9 years at WorkMarket, an ADP company, as a member of the founding product team who
+              led the Find, Verify, Manage, Pay, Rate flow that made WorkMarket successful. This past year he led
+              delivery of an enterprise intranet and a
               production AI agent on Microsoft 365, live in SharePoint, Teams, and Copilot for employees across
               international offices.
             </p>
