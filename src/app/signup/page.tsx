@@ -3,7 +3,6 @@
 import React from 'react'
 import Image from 'next/image'
 import EmailForm from '@/components/EmailForm'
-import Navigation from '@/components/Navigation'
 import PersistentBackground from '@/components/PersistentBackground'
 
 export default function SignupPage() {
@@ -38,7 +37,6 @@ export default function SignupPage() {
   return (
     <>
       <PersistentBackground />
-      <Navigation />
       <main className="min-h-screen flex flex-col items-center justify-center p-4 relative">
         {/* Ocean Background */}
         <div className="absolute inset-0 z-0">

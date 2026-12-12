@@ -2,6 +2,8 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { Montserrat } from 'next/font/google'
 import Script from 'next/script'
+import Navigation from '@/components/Navigation'
+import MotionProvider from '@/components/motion/MotionProvider'
 import './globals.css'
 
 const montserrat = Montserrat({ 
@@ -66,6 +68,8 @@ export default function RootLayout({
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
+        <MotionProvider />
+        <Navigation />
         {children}
       </body>
     </html>
