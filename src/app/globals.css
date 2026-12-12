@@ -126,6 +126,135 @@
   .drift-c { left: 18%; transform: none; }
 }
 
+/* Section handoff. Sticky only after JS confirms motion is allowed,
+   so no-JS and reduced-motion stays a normal document. */
+html.is-scrolled .site-header {
+  background-color: #012838;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+}
+
+html.motion-ready .sheet {
+  position: sticky;
+  top: 0;
+}
+
+html.motion-ready .sheet-cover {
+  overflow: clip;
+  border-radius: 1.75rem 1.75rem 0 0;
+  box-shadow: 0 -12px 28px rgba(0, 14, 24, 0.28);
+}
+
+html.motion-ready .sheet-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 247, 255, 0.72), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+html.motion-ready [data-sheet='20'] {
+  background:
+    linear-gradient(180deg, rgba(186, 244, 255, 0.2), rgba(186, 244, 255, 0) 2.75rem),
+    linear-gradient(180deg, #013044 0%, #013044 34%, #012838 100%);
+}
+
+html.motion-ready [data-sheet='30'] {
+  background:
+    linear-gradient(180deg, rgba(186, 244, 255, 0.16), rgba(186, 244, 255, 0) 2.75rem),
+    linear-gradient(180deg, #012c3e 0%, #012230 100%);
+}
+
+html.motion-ready [data-sheet='40'] {
+  background:
+    linear-gradient(180deg, rgba(186, 244, 255, 0.14), rgba(186, 244, 255, 0) 2.5rem),
+    linear-gradient(180deg, #003044 0%, #002d40 32%, #002433 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(root) {
+    animation: none;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: 480ms cubic-bezier(0.22, 1, 0.36, 1) both surface-recede;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+    mix-blend-mode: normal;
+    animation: 480ms cubic-bezier(0.22, 1, 0.36, 1) both surface-cover;
+  }
+
+  ::view-transition-group(site-header) {
+    z-index: 100;
+    animation: none;
+  }
+
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+}
+
+@keyframes surface-recede {
+  to {
+    transform: scale(0.965) translate3d(0, -1.25rem, 0);
+  }
+}
+
+@keyframes surface-cover {
+  from {
+    transform: translate3d(0, 12vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready .sheet {
+    position: static;
+  }
+
+  html.motion-ready .sheet-cover {
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  html.motion-ready .sheet-cover::before {
+    content: none;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(root),
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header),
+  ::view-transition-group(site-header) {
+    animation: none !important;
+  }
+}
+
 @layer components {
   .btn-primary {
     @apply bg-whale-primary text-whale-secondary-dark px-6 py-2 rounded-lg hover:opacity-90 transition-opacity;

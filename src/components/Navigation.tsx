@@ -3,22 +3,20 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { trackNavButtonClick } from '@/types/gtm'
 
 export default function Navigation() {
-  const handleAuditClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const pathname = usePathname()
+
+  const handleAuditClick = () => {
     trackNavButtonClick('Book a free audit', '/#contact')
-    if (window.location.pathname === '/') {
-      const contact = document.getElementById('contact')
-      if (contact) {
-        event.preventDefault()
-        contact.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
   }
 
+  if (pathname === '/test-og') return null
+
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/25 bg-transparent">
+    <nav className="site-header fixed inset-x-0 top-0 z-50 border-b border-white/25 bg-transparent">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-6 md:px-8">
         <Link
           href="/"

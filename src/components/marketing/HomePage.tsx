@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import ContactForm from '@/components/ContactForm'
+import Footer from '@/components/Footer'
 import AgentFlow from '@/components/marketing/AgentFlow'
 import OceanLife from '@/components/marketing/OceanLife'
 import { AUDIT_EMAIL } from '@/lib/audit-mailto'
@@ -56,20 +57,30 @@ export default function HomePage() {
   return (
     <div
       id="page-ocean"
-      className="relative overflow-x-hidden bg-[linear-gradient(180deg,#02607a_0%,#015066_16%,#014058_34%,#013246_52%,#012838_70%,#002D40_86%,#001c28_100%)] text-white"
+      className="relative overflow-x-clip bg-[linear-gradient(180deg,#02607a_0%,#015066_16%,#014058_34%,#013246_52%,#012838_70%,#002D40_86%,#001c28_100%)] text-white"
     >
       <OceanLife />
-      <section className="relative min-h-[800px] overflow-hidden px-6 pb-8 pt-24 sm:min-h-[840px] md:px-8 md:pb-8 md:pt-28 min-[1700px]:min-h-[50vw]">
-        <Image
-          src={oceanPhoto}
-          alt=""
-          width={4000}
-          height={3000}
-          priority
-          sizes="100vw"
-          quality={75}
-          className="pointer-events-none absolute top-0 !h-auto !max-w-none left-[-440px] !w-[1640px] sm:left-[-240px] sm:!w-[1760px] min-[1280px]:left-1/2 min-[1280px]:-translate-x-1/2 min-[1700px]:left-0 min-[1700px]:!w-full min-[1700px]:translate-x-0"
-        />
+      <section
+        data-sheet="10"
+        className="sheet relative z-[10] min-h-[800px] overflow-hidden px-6 pb-8 pt-24 sm:min-h-[840px] md:px-8 md:pb-8 md:pt-28 min-[1700px]:min-h-[50vw]"
+      >
+        <div data-parallax="hero" className="pointer-events-none absolute inset-0">
+          <Image
+            src={oceanPhoto}
+            alt=""
+            width={4000}
+            height={3000}
+            priority
+            sizes="100vw"
+            quality={75}
+            className="pointer-events-none absolute top-0 !h-auto !max-w-none left-[-440px] !w-[1640px] sm:left-[-240px] sm:!w-[1760px] min-[1280px]:left-1/2 min-[1280px]:-translate-x-1/2 min-[1700px]:left-0 min-[1700px]:!w-full min-[1700px]:translate-x-0"
+          />
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <span className="shark-glyph drift-shark drift-a" />
+          <span className="shark-glyph drift-shark drift-b" />
+          <span className="shark-glyph drift-shark drift-c" />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,45,64,0.84)_0%,rgba(0,45,64,0.8)_28%,rgba(0,45,64,0.5)_55%,rgba(0,45,64,0.28)_78%,rgba(0,45,64,0.2)_100%)]"
@@ -105,6 +116,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <div data-sheet="20" className="sheet sheet-cover relative z-[20]">
       <section id="what-we-build" className="relative scroll-mt-20 bg-[linear-gradient(180deg,#013044_0%,#013044_18%,rgba(1,48,68,0)_48%)] px-6 pb-16 pt-8 md:px-8 md:pt-8">
         <div className="relative mx-auto max-w-5xl">
           <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">
@@ -154,7 +166,9 @@ export default function HomePage() {
           <AgentFlow />
         </div>
       </section>
+      </div>
 
+      <div data-sheet="30" className="sheet sheet-cover relative z-[30]">
       <section id="how-to-start" className="relative scroll-mt-20 px-6 py-16 md:px-8">
         <div className="relative mx-auto max-w-5xl">
           <h2 className="sr-only">How to start</h2>
@@ -179,6 +193,7 @@ export default function HomePage() {
               width={404}
               height={404}
               loading="eager"
+              data-parallax="portrait"
               className="h-40 w-40 rounded-full object-cover ring-1 ring-white/20 md:h-52 md:w-52"
             />
             <Image
@@ -188,6 +203,7 @@ export default function HomePage() {
               height={182}
               unoptimized
               loading="eager"
+              data-parallax="mark"
               className="mt-4 h-auto w-36 md:mt-5 md:w-48"
             />
           </div>
@@ -234,8 +250,10 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+      </div>
 
-      <section id="contact" className="relative scroll-mt-20 px-6 py-16 md:px-8">
+      <div data-sheet="40" className="sheet sheet-cover relative z-[40] flex min-h-svh flex-col">
+      <section id="contact" className="relative flex-1 scroll-mt-20 px-6 py-16 md:px-8">
         <div className="relative mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-start md:gap-12">
           <div>
             <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">Book a free audit</h2>
@@ -255,6 +273,8 @@ export default function HomePage() {
           <ContactForm />
         </div>
       </section>
+      <Footer />
+      </div>
     </div>
   )
 }
