@@ -25,35 +25,14 @@ function startPageTransition(update: () => void | Promise<void>) {
   return doc.startViewTransition(update)
 }
 
-function sheetNodes() {
-  return Array.from(document.querySelectorAll<HTMLElement>('[data-sheet]'))
-}
-
-function clearParallax() {
-  document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((node) => {
+function clearDepth() {
+  document.querySelectorAll<HTMLElement>('[data-depth], [data-rise]').forEach((node) => {
     node.style.transform = ''
   })
 }
 
-function layoutSheets() {
-  const sheets = sheetNodes()
-  const enabled = !prefersReducedMotion() && sheets.length > 0
-  document.documentElement.classList.toggle('motion-ready', enabled)
+function syncScrollChrome() {
   document.documentElement.classList.toggle('is-scrolled', window.scrollY > 8)
-
-  if (!enabled) {
-    sheets.forEach((sheet) => {
-      sheet.style.top = ''
-    })
-    clearParallax()
-    return
-  }
-
-  const viewportHeight = window.innerHeight
-  sheets.forEach((sheet) => {
-    const nextTop = sheet.offsetHeight > viewportHeight ? `${viewportHeight - sheet.offsetHeight}px` : '0px'
-    if (sheet.style.top !== nextTop) sheet.style.top = nextTop
-  })
 }
 
 export default function MotionProvider() {
@@ -66,10 +45,10 @@ export default function MotionProvider() {
   routerRef.current = router
 
   useLayoutEffect(() => {
-    layoutSheets()
+    syncScrollChrome()
     return () => {
-      document.documentElement.classList.remove('motion-ready')
-      clearParallax()
+      document.documentElement.classList.remove('is-scrolled')
+      clearDepth()
     }
   }, [pathname])
 
@@ -171,49 +150,45 @@ export default function MotionProvider() {
     const media = window.matchMedia(REDUCED_QUERY)
     let frame = 0
 
-    const paintParallax = () => {
+    const paintDepth = () => {
       frame = 0
-      document.documentElement.classList.toggle('is-scrolled', window.scrollY > 8)
-      if (media.matches || !document.documentElement.classList.contains('motion-ready')) return
+      syncScrollChrome()
+      if (media.matches) {
+        clearDepth()
+        return
+      }
 
       const viewportHeight = window.innerHeight
-      const hero = document.querySelector<HTMLElement>('[data-parallax="hero"]')
-      const cover = document.querySelector<HTMLElement>('[data-sheet="20"]')
-      if (hero && cover) {
-        const progress = clamp(1 - cover.getBoundingClientRect().top / viewportHeight, 0, 1)
-        hero.style.transform = `translate3d(0, ${(-72 * progress).toFixed(2)}px, 0)`
-      }
+      const y = window.scrollY
+      document.querySelectorAll<HTMLElement>('[data-depth]').forEach((node) => {
+        const depth = Number(node.dataset.depth) || 0
+        if (!depth) return
+        node.style.transform = `translate3d(0, ${(y * depth).toFixed(2)}px, 0)`
+      })
 
-      const portrait = document.querySelector<HTMLElement>('[data-parallax="portrait"]')
-      const mark = document.querySelector<HTMLElement>('[data-parallax="mark"]')
-      const founderCover = document.querySelector<HTMLElement>('[data-sheet="40"]')
-      if (portrait && founderCover) {
-        const rect = portrait.getBoundingClientRect()
-        if (rect.bottom < -160 || rect.top > viewportHeight + 160) {
-          portrait.style.transform = ''
-          if (mark) mark.style.transform = ''
-        } else {
-          const progress = clamp(1 - founderCover.getBoundingClientRect().top / viewportHeight, 0, 1)
-          portrait.style.transform = `translate3d(0, ${((progress - 0.35) * 64).toFixed(2)}px, 0)`
-          if (mark) mark.style.transform = `translate3d(0, ${((progress - 0.35) * 28).toFixed(2)}px, 0)`
-        }
-      }
+      const start = viewportHeight * 0.92
+      const end = viewportHeight * 0.42
+      document.querySelectorAll<HTMLElement>('[data-rise]').forEach((node) => {
+        const progress = clamp((start - node.getBoundingClientRect().top) / (start - end), 0, 1)
+        const shift = (1 - progress) * 28
+        node.style.transform = shift < 0.4 ? '' : `translate3d(0, ${shift.toFixed(2)}px, 0)`
+      })
     }
 
     const requestPaint = () => {
       if (frame) return
-      frame = window.requestAnimationFrame(paintParallax)
+      frame = window.requestAnimationFrame(paintDepth)
     }
 
     const onResize = () => {
-      layoutSheets()
       requestPaint()
     }
 
     requestPaint()
 
     const observer = new ResizeObserver(onResize)
-    sheetNodes().forEach((sheet) => observer.observe(sheet))
+    const page = document.getElementById('page-ocean')
+    if (page) observer.observe(page)
 
     window.addEventListener('scroll', requestPaint, { passive: true })
     window.addEventListener('resize', onResize, { passive: true })

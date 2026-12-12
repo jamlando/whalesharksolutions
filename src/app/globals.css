@@ -28,27 +28,27 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(104deg, transparent 8%, rgba(214, 247, 255, 0.22) 16%, transparent 26%),
-    linear-gradient(116deg, transparent 34%, rgba(2, 179, 206, 0.28) 44%, transparent 54%),
-    linear-gradient(84deg, transparent 62%, rgba(255, 255, 255, 0.14) 72%, transparent 82%);
+    linear-gradient(112deg, transparent 18%, rgba(214, 247, 255, 0.55) 28%, transparent 40%),
+    linear-gradient(98deg, transparent 46%, rgba(255, 255, 255, 0.32) 56%, transparent 68%),
+    linear-gradient(124deg, transparent 68%, rgba(186, 236, 246, 0.4) 78%, transparent 90%);
   mix-blend-mode: screen;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 78%, transparent 100%);
   pointer-events: none;
 }
 
 .ocean-caustics {
   position: absolute;
+  top: 6vh;
   right: 0;
-  bottom: 0;
-  left: 0;
-  height: 70%;
+  left: 18%;
+  height: 78vh;
   background:
-    radial-gradient(ellipse at 22% 60%, rgba(186, 244, 255, 0.28), transparent 46%),
-    radial-gradient(ellipse at 58% 80%, rgba(2, 179, 206, 0.22), transparent 48%),
-    radial-gradient(ellipse at 84% 40%, rgba(255, 255, 255, 0.16), transparent 42%);
+    radial-gradient(ellipse at 22% 40%, rgba(186, 244, 255, 0.28), transparent 46%),
+    radial-gradient(ellipse at 58% 70%, rgba(2, 179, 206, 0.22), transparent 48%),
+    radial-gradient(ellipse at 84% 30%, rgba(255, 255, 255, 0.16), transparent 42%);
   mix-blend-mode: screen;
   animation: caustic-shift 16s ease-in-out infinite alternate;
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 72%, transparent 100%);
 }
 
 .shark-glyph {
@@ -56,42 +56,6 @@
   background-color: #f99f81;
   -webkit-mask: url('/images/Icons8/icons8-sharkBW-100.png') center / contain no-repeat;
   mask: url('/images/Icons8/icons8-sharkBW-100.png') center / contain no-repeat;
-}
-
-.drift-shark {
-  position: absolute;
-  width: 4.5rem;
-  height: 4.5rem;
-  background-color: #d7f4fb;
-  opacity: 0.09;
-  animation: drift-shark 52s linear infinite;
-}
-
-.drift-b {
-  top: 46%;
-  width: 3rem;
-  height: 3rem;
-  opacity: 0.07;
-  animation-duration: 68s;
-  animation-delay: -24s;
-}
-
-.drift-c {
-  top: 72%;
-  width: 5.5rem;
-  height: 5.5rem;
-  opacity: 0.06;
-  animation-duration: 60s;
-  animation-delay: -40s;
-}
-
-.drift-a {
-  top: 22%;
-}
-
-@keyframes drift-shark {
-  from { transform: translateX(-20vw) scaleX(-1); }
-  to { transform: translateX(110vw) scaleX(-1); }
 }
 
 @keyframes caustic-shift {
@@ -115,19 +79,103 @@
   }
 }
 
+.sea-swim {
+  animation-name: sea-glide;
+  animation-duration: 32s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.sea-shark-glide {
+  animation-name: shark-glide;
+  animation-duration: 48s;
+}
+
+.ocean-rays.sea-rays {
+  inset: auto;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 110vh;
+  -webkit-mask-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, #000 8%, #000 36%, transparent 78%),
+    linear-gradient(to right, transparent 0%, transparent 18%, #000 46%);
+  mask-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, #000 8%, #000 36%, transparent 78%),
+    linear-gradient(to right, transparent 0%, transparent 18%, #000 46%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.sea-bubble {
+  animation-name: sea-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sea-mote {
+  animation-name: sea-drift;
+  animation-duration: 18s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.sea-paused .sea-swim,
+.sea-paused .sea-bubble,
+.sea-paused .sea-mote,
+.sea-paused .ocean-rays,
+.sea-paused .ocean-caustics,
+.is-paused .sea-swim,
+.is-paused .sea-bubble,
+.is-paused .sea-mote,
+.is-paused.ocean-rays,
+.is-paused.ocean-caustics {
+  animation-play-state: paused;
+}
+
+@keyframes sea-glide {
+  from { transform: translate3d(8%, 0, 0); }
+  to { transform: translate3d(-14%, 6%, 0); }
+}
+
+@keyframes shark-glide {
+  from { transform: translate3d(3%, 0, 0); }
+  to { transform: translate3d(-7%, 2.5%, 0); }
+}
+
+@keyframes sea-rise {
+  from { transform: translate3d(0, 8vh, 0); opacity: 0; }
+  18% { opacity: 0.55; }
+  to { transform: translate3d(1.5vw, -32vh, 0); opacity: 0; }
+}
+
+@keyframes sea-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(1.2vw, -4vh, 0); }
+}
+
+@media (max-width: 767px) {
+  .sea-optional {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ocean-caustics,
-  .drift-shark {
+  .ocean-rays,
+  .sea-swim,
+  .sea-bubble,
+  .sea-mote {
     animation: none;
   }
 
-  .drift-a { left: 6%; transform: none; }
-  .drift-b { left: 72%; transform: none; }
-  .drift-c { left: 18%; transform: none; }
+  .sea-bubble {
+    opacity: 0.35;
+  }
 }
 
-/* Section handoff. Sticky only after JS confirms motion is allowed,
-   so no-JS and reduced-motion stays a normal document. */
 html.is-scrolled .site-header {
   background-color: #012838;
   border-bottom-color: rgba(255, 255, 255, 0.14);
@@ -137,47 +185,6 @@ html.is-scrolled .site-header {
   .site-header {
     transition: background-color 200ms ease, border-color 200ms ease;
   }
-}
-
-html.motion-ready .sheet {
-  position: sticky;
-  top: 0;
-}
-
-html.motion-ready .sheet-cover {
-  overflow: clip;
-  border-radius: 1.75rem 1.75rem 0 0;
-  box-shadow: 0 -12px 28px rgba(0, 14, 24, 0.28);
-}
-
-html.motion-ready .sheet-cover::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(214, 247, 255, 0.72), transparent);
-  pointer-events: none;
-  z-index: 2;
-}
-
-html.motion-ready [data-sheet='20'] {
-  background:
-    linear-gradient(180deg, rgba(186, 244, 255, 0.2), rgba(186, 244, 255, 0) 2.75rem),
-    linear-gradient(180deg, #013044 0%, #013044 34%, #012838 100%);
-}
-
-html.motion-ready [data-sheet='30'] {
-  background:
-    linear-gradient(180deg, rgba(186, 244, 255, 0.16), rgba(186, 244, 255, 0) 2.75rem),
-    linear-gradient(180deg, #012c3e 0%, #012230 100%);
-}
-
-html.motion-ready [data-sheet='40'] {
-  background:
-    linear-gradient(180deg, rgba(186, 244, 255, 0.14), rgba(186, 244, 255, 0) 2.5rem),
-    linear-gradient(180deg, #003044 0%, #002d40 32%, #002433 100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -226,22 +233,8 @@ html.motion-ready [data-sheet='40'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.motion-ready .sheet {
-    position: static;
-  }
-
-  html.motion-ready .sheet-cover {
-    overflow: visible;
-    border-radius: 0;
-    box-shadow: none;
-    background: transparent;
-  }
-
-  html.motion-ready .sheet-cover::before {
-    content: none;
-  }
-
-  [data-parallax] {
+  [data-depth],
+  [data-rise] {
     transform: none !important;
   }
 

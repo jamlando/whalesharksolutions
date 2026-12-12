@@ -4,6 +4,7 @@ import ContactForm from '@/components/ContactForm'
 import Footer from '@/components/Footer'
 import AgentFlow from '@/components/marketing/AgentFlow'
 import OceanLife from '@/components/marketing/OceanLife'
+import OceanScene from '@/components/marketing/OceanScene'
 import { AUDIT_EMAIL } from '@/lib/audit-mailto'
 
 const tools = [
@@ -48,8 +49,6 @@ const recentWork = [
   'Salesforce, Power Platform, and Azure integrations',
 ]
 
-const oceanPhoto = '/images/backgrounds/jeremiah-del-mar-0lgdsiAdg3k-unsplash.jpg'
-
 const primaryButtonClass =
   'inline-flex h-12 items-center justify-center rounded-[10px] bg-[#02B3CE] px-5 text-base font-semibold text-[#002D40] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#02A3BA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81] active:scale-[0.98]'
 
@@ -57,37 +56,15 @@ export default function HomePage() {
   return (
     <div
       id="page-ocean"
-      className="relative overflow-x-clip bg-[linear-gradient(180deg,#02607a_0%,#015066_16%,#014058_34%,#013246_52%,#012838_70%,#002D40_86%,#001c28_100%)] text-white"
+      className="relative overflow-x-clip bg-[linear-gradient(180deg,#06708a_0%,#045e78_11%,#034a64_22%,#02364e_34%,#012a40_48%,#002D40_64%,#002433_80%,#001820_100%)] text-white"
     >
+      <OceanScene />
       <OceanLife />
-      <section
-        data-sheet="10"
-        className="sheet relative z-[10] min-h-[800px] overflow-hidden px-6 pb-8 pt-24 sm:min-h-[840px] md:px-8 md:pb-8 md:pt-28 min-[1700px]:min-h-[50vw]"
-      >
-        <div data-parallax="hero" className="pointer-events-none absolute inset-0">
-          <Image
-            src={oceanPhoto}
-            alt=""
-            width={4000}
-            height={3000}
-            priority
-            sizes="100vw"
-            quality={75}
-            className="pointer-events-none absolute top-0 !h-auto !max-w-none left-[-440px] !w-[1640px] sm:left-[-240px] sm:!w-[1760px] min-[1280px]:left-1/2 min-[1280px]:-translate-x-1/2 min-[1700px]:left-0 min-[1700px]:!w-full min-[1700px]:translate-x-0"
-          />
-        </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <span className="shark-glyph drift-shark drift-a" />
-          <span className="shark-glyph drift-shark drift-b" />
-          <span className="shark-glyph drift-shark drift-c" />
-        </div>
+      <div className="relative z-10">
+      <section className="relative min-h-[100svh] px-6 pb-16 pt-24 md:px-8 md:pt-28">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,45,64,0.84)_0%,rgba(0,45,64,0.8)_28%,rgba(0,45,64,0.5)_55%,rgba(0,45,64,0.28)_78%,rgba(0,45,64,0.2)_100%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-16 bg-[linear-gradient(180deg,transparent_0%,rgba(1,48,68,0.45)_42%,#013044_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,18,28,0.82)_0%,rgba(0,22,34,0.66)_30%,rgba(0,22,34,0.24)_64%,transparent_84%)] xl:bg-[linear-gradient(100deg,rgba(0,16,26,0.9)_0%,rgba(0,22,34,0.72)_24%,rgba(0,22,34,0.28)_46%,transparent_70%)]"
         />
         <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-start text-left">
           <p className="text-sm font-medium text-[#D5E6EC]">Gentle Giants of Software Solutions</p>
@@ -116,9 +93,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div data-sheet="20" className="sheet sheet-cover relative z-[20]">
-      <section id="what-we-build" className="relative scroll-mt-20 bg-[linear-gradient(180deg,#013044_0%,#013044_18%,rgba(1,48,68,0)_48%)] px-6 pb-16 pt-8 md:px-8 md:pt-8">
-        <div className="relative mx-auto max-w-5xl">
+      <section id="what-we-build" className="relative scroll-mt-20 px-6 pb-16 pt-8 md:px-8">
+        <div data-rise className="relative mx-auto max-w-5xl">
           <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">
             Agents that work inside your tools
           </h2>
@@ -142,7 +118,7 @@ export default function HomePage() {
       </section>
 
       <section id="example" className="relative scroll-mt-20 px-6 py-16 md:px-8">
-        <div className="relative mx-auto max-w-5xl">
+        <div data-rise className="relative mx-auto max-w-5xl">
           <p className="text-sm font-medium text-[#9BB8C4]">Example</p>
           <h2 className="mt-2 max-w-3xl text-3xl font-medium tracking-tight text-white md:text-4xl">
             A dental office rescheduling agent
@@ -166,11 +142,9 @@ export default function HomePage() {
           <AgentFlow />
         </div>
       </section>
-      </div>
 
-      <div data-sheet="30" className="sheet sheet-cover relative z-[30]">
       <section id="how-to-start" className="relative scroll-mt-20 px-6 py-16 md:px-8">
-        <div className="relative mx-auto max-w-5xl">
+        <div data-rise className="relative mx-auto max-w-5xl">
           <h2 className="sr-only">How to start</h2>
           <ol className="grid gap-8 md:grid-cols-3 md:gap-6">
             {steps.map((step) => (
@@ -185,7 +159,7 @@ export default function HomePage() {
       </section>
 
       <section id="founder" className="scroll-mt-20 px-6 py-16 md:px-8">
-        <div className="mx-auto flex max-w-5xl flex-col items-start gap-8 md:flex-row md:gap-12">
+        <div data-rise className="mx-auto flex max-w-5xl flex-col items-start gap-8 md:flex-row md:gap-12">
           <div className="flex shrink-0 flex-col items-start">
             <Image
               src="/images/taylor-larson.webp"
@@ -193,7 +167,6 @@ export default function HomePage() {
               width={404}
               height={404}
               loading="eager"
-              data-parallax="portrait"
               className="h-40 w-40 rounded-full object-cover ring-1 ring-white/20 md:h-52 md:w-52"
             />
             <Image
@@ -203,7 +176,6 @@ export default function HomePage() {
               height={182}
               unoptimized
               loading="eager"
-              data-parallax="mark"
               className="mt-4 h-auto w-36 md:mt-5 md:w-48"
             />
           </div>
@@ -243,18 +215,16 @@ export default function HomePage() {
       </section>
 
       <section id="websites" className="scroll-mt-20 px-6 md:px-8">
-        <div className="mx-auto max-w-5xl rounded-2xl border border-white/10 px-6 py-4 md:flex md:items-baseline md:gap-4">
+        <div data-rise className="mx-auto max-w-5xl rounded-2xl border border-white/10 px-6 py-4 md:flex md:items-baseline md:gap-4">
           <h2 className="text-lg font-medium text-white">We also build websites</h2>
           <p className="mt-1 text-sm leading-6 text-[#D5E6EC] md:mt-0">
             Design, build, hosting, and updates for small businesses.
           </p>
         </div>
       </section>
-      </div>
 
-      <div data-sheet="40" className="sheet sheet-cover relative z-[40] flex min-h-svh flex-col">
-      <section id="contact" className="relative flex-1 scroll-mt-20 px-6 py-16 md:px-8">
-        <div className="relative mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-start md:gap-12">
+      <section id="contact" className="relative scroll-mt-20 px-6 py-16 md:px-8">
+        <div data-rise className="relative mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-start md:gap-12">
           <div>
             <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">Book a free audit</h2>
             <p className="mt-3 max-w-md text-base leading-7 text-[#D5E6EC]">
