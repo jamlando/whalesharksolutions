@@ -13,10 +13,6 @@ function prefersReducedMotion() {
   return window.matchMedia(REDUCED_QUERY).matches
 }
 
-function clamp(value: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, value))
-}
-
 function startPageTransition(update: () => void | Promise<void>) {
   const doc = document as Document & {
     startViewTransition?: (callback: () => void | Promise<void>) => ViewTransitionLike
@@ -25,14 +21,12 @@ function startPageTransition(update: () => void | Promise<void>) {
   return doc.startViewTransition(update)
 }
 
-function clearDepth() {
-  document.querySelectorAll<HTMLElement>('[data-depth], [data-rise]').forEach((node) => {
-    node.style.transform = ''
-  })
-}
-
 function syncScrollChrome() {
   document.documentElement.classList.toggle('is-scrolled', window.scrollY > 8)
+}
+
+function syncMotionOk() {
+  document.documentElement.classList.toggle('motion-ok', !prefersReducedMotion())
 }
 
 export default function MotionProvider() {
@@ -46,9 +40,9 @@ export default function MotionProvider() {
 
   useLayoutEffect(() => {
     syncScrollChrome()
+    syncMotionOk()
     return () => {
       document.documentElement.classList.remove('is-scrolled')
-      clearDepth()
     }
   }, [pathname])
 
@@ -148,62 +142,17 @@ export default function MotionProvider() {
 
   useEffect(() => {
     const media = window.matchMedia(REDUCED_QUERY)
-    let frame = 0
-
-    const paintDepth = () => {
-      frame = 0
-      syncScrollChrome()
-      if (media.matches) {
-        clearDepth()
-        return
-      }
-
-      const viewportHeight = window.innerHeight
-      const y = window.scrollY
-      document.querySelectorAll<HTMLElement>('[data-depth]').forEach((node) => {
-        const depth = Number(node.dataset.depth) || 0
-        if (!depth) return
-        node.style.transform = `translate3d(0, ${(y * depth).toFixed(2)}px, 0)`
-      })
-
-      const start = viewportHeight * 0.92
-      const end = viewportHeight * 0.42
-      document.querySelectorAll<HTMLElement>('[data-rise]').forEach((node) => {
-        const progress = clamp((start - node.getBoundingClientRect().top) / (start - end), 0, 1)
-        const shift = (1 - progress) * 28
-        node.style.transform = shift < 0.4 ? '' : `translate3d(0, ${shift.toFixed(2)}px, 0)`
-      })
-    }
-
-    const requestPaint = () => {
-      if (frame) return
-      frame = window.requestAnimationFrame(paintDepth)
-    }
-
-    const onResize = () => {
-      requestPaint()
-    }
-
-    requestPaint()
-
-    const observer = new ResizeObserver(onResize)
-    const page = document.getElementById('page-ocean')
-    if (page) observer.observe(page)
-
-    window.addEventListener('scroll', requestPaint, { passive: true })
-    window.addEventListener('resize', onResize, { passive: true })
-    window.visualViewport?.addEventListener('resize', onResize)
-    media.addEventListener('change', onResize)
-
+    const onScroll = () => syncScrollChrome()
+    const onMotion = () => syncMotionOk()
+    onMotion()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    media.addEventListener('change', onMotion)
     return () => {
-      observer.disconnect()
-      window.removeEventListener('scroll', requestPaint)
-      window.removeEventListener('resize', onResize)
-      window.visualViewport?.removeEventListener('resize', onResize)
-      media.removeEventListener('change', onResize)
-      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      media.removeEventListener('change', onMotion)
+      document.documentElement.classList.remove('motion-ok')
     }
-  }, [pathname])
+  }, [])
 
   return null
 }

@@ -3,8 +3,8 @@ import Image from 'next/image'
 import ContactForm from '@/components/ContactForm'
 import Footer from '@/components/Footer'
 import AgentFlow from '@/components/marketing/AgentFlow'
-import OceanLife from '@/components/marketing/OceanLife'
-import OceanScene from '@/components/marketing/OceanScene'
+import Reveal, { RevealList } from '@/components/marketing/Reveal'
+import ParticleShark from '@/components/marketing/shark/ParticleShark'
 import { AUDIT_EMAIL } from '@/lib/audit-mailto'
 
 const tools = [
@@ -50,22 +50,37 @@ const recentWork = [
 ]
 
 const primaryButtonClass =
-  'inline-flex h-12 items-center justify-center rounded-[10px] bg-[#02B3CE] px-5 text-base font-semibold text-[#002D40] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#02A3BA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81] active:scale-[0.98]'
+  'cta-glow inline-flex h-12 items-center justify-center rounded-[10px] bg-[#02B3CE] px-5 text-base font-semibold text-[#002D40] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#02A3BA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F99F81] active:scale-[0.98]'
 
 export default function HomePage() {
   return (
-    <div
-      id="page-ocean"
-      className="relative overflow-x-clip bg-[linear-gradient(180deg,#06708a_0%,#045e78_11%,#034a64_22%,#02364e_34%,#012a40_48%,#002D40_64%,#002433_80%,#001820_100%)] text-white"
-    >
-      <OceanScene />
-      <OceanLife />
-      <div className="relative z-10">
-      <section className="relative min-h-[100svh] px-6 pb-16 pt-24 md:px-8 md:pt-28">
-        <div
+    <div className="bg-[#002D40] text-white">
+      <section className="relative min-h-[100svh] overflow-hidden px-6 pb-10 pt-24 md:px-8 md:pt-28">
+        <p
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,18,28,0.82)_0%,rgba(0,22,34,0.66)_30%,rgba(0,22,34,0.24)_64%,transparent_84%)] xl:bg-[linear-gradient(100deg,rgba(0,16,26,0.9)_0%,rgba(0,22,34,0.72)_24%,rgba(0,22,34,0.28)_46%,transparent_70%)]"
-        />
+          className="pointer-events-none absolute right-[-4%] top-[56%] z-0 select-none text-[28vw] font-semibold uppercase leading-[0.84] tracking-[-0.05em] text-white/[0.07] md:top-[20%] md:text-[11vw]"
+        >
+          Whale
+          <br />
+          Shark
+        </p>
+        <ParticleShark />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
+          <div className="glass-panel glass-pop absolute bottom-[46%] left-3 w-[44%] md:bottom-auto md:left-auto md:right-[12%] md:top-[26%] md:w-52" style={{ animationDelay: '0.35s' }}>
+            <p className="text-sm font-medium text-white">Request triaged</p>
+          </div>
+          <div className="glass-panel glass-pop absolute bottom-1 right-3 w-[48%] md:bottom-auto md:left-[52%] md:right-auto md:top-[66%] md:w-56" style={{ animationDelay: '0.6s' }}>
+            <p className="text-sm font-medium text-white">Routed to human review</p>
+          </div>
+          <div className="glass-panel glass-pop absolute bottom-auto right-[5%] top-[64%] hidden w-44 md:block" style={{ animationDelay: '0.85s' }}>
+            <svg viewBox="0 0 96 28" className="h-7 w-full" fill="none" aria-hidden="true">
+              <path d="M1 22 L16 18 L28 20 L42 11 L54 14 L70 6 L84 9 L95 3" stroke="#02B3CE" strokeWidth="1.6" />
+              <circle cx="95" cy="3" r="2.2" fill="#F99F81" />
+            </svg>
+            <p className="mt-1 text-xs font-medium text-white/85">Hours saved</p>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-white/45">Example</p>
+          </div>
+        </div>
         <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-start text-left">
           <p className="text-sm font-medium text-[#D5E6EC]">Gentle Giants of Software Solutions</p>
 
@@ -93,73 +108,87 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="what-we-build" className="relative scroll-mt-20 px-6 pb-16 pt-8 md:px-8">
-        <div data-rise className="relative mx-auto max-w-5xl">
-          <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">
-            Agents that work inside your tools
-          </h2>
+      <section id="what-we-build" className="relative scroll-mt-20 bg-[#002D40] px-6 pb-16 pt-8 md:px-8">
+        <div className="relative mx-auto max-w-5xl">
+          <Reveal>
+            <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">
+              Agents that work inside your tools
+            </h2>
+          </Reveal>
           <div className="mt-6 grid gap-4">
             {tools.filter((tool) => tool.lead).map((tool) => (
-              <article key={tool.title} data-swim className="cursor-pointer rounded-2xl bg-[#02B3CE] p-6 text-[#002D40]">
-                <h3 className="text-2xl font-medium md:text-3xl">{tool.title}</h3>
-                <p className="mt-3 max-w-3xl text-base leading-6 md:text-lg md:leading-7">{tool.body}</p>
-              </article>
+              <Reveal key={tool.title} delay={80}>
+                <article className="rounded-2xl bg-[#02B3CE] p-6 text-[#002D40]">
+                  <h3 className="text-2xl font-medium md:text-3xl">{tool.title}</h3>
+                  <p className="mt-3 max-w-3xl text-base leading-6 md:text-lg md:leading-7">{tool.body}</p>
+                </article>
+              </Reveal>
             ))}
             <div className="grid gap-4 md:grid-cols-2">
-              {tools.filter((tool) => !tool.lead).map((tool) => (
-                <article key={tool.title} data-swim className="cursor-pointer rounded-2xl border border-white/10 bg-[#002D40]/90 p-6">
-                  <h3 className="text-lg font-medium text-white">{tool.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[#D5E6EC] sm:text-base">{tool.body}</p>
-                </article>
+              {tools.filter((tool) => !tool.lead).map((tool, index) => (
+                <Reveal key={tool.title} delay={140 + index * 90}>
+                  <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                    <h3 className="text-lg font-medium text-white">{tool.title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-[#D5E6EC] sm:text-base">{tool.body}</p>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section id="example" className="relative scroll-mt-20 px-6 py-16 md:px-8">
-        <div data-rise className="relative mx-auto max-w-5xl">
-          <p className="text-sm font-medium text-[#9BB8C4]">Example</p>
-          <h2 className="mt-2 max-w-3xl text-3xl font-medium tracking-tight text-white md:text-4xl">
-            A dental office rescheduling agent
-          </h2>
+      <section id="example" className="relative scroll-mt-20 bg-[#002D40] px-6 py-16 md:px-8">
+        <div className="relative mx-auto max-w-5xl">
+          <Reveal>
+            <p className="text-sm font-medium text-[#9BB8C4]">Example</p>
+            <h2 className="mt-2 max-w-3xl text-3xl font-medium tracking-tight text-white md:text-4xl">
+              A dental office rescheduling agent
+            </h2>
+          </Reveal>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <article data-swim className="cursor-pointer rounded-2xl border border-white/10 bg-[#002D40]/90 p-6">
-              <h3 className="text-sm font-medium text-[#9BB8C4]">Before</h3>
-              <p className="mt-3 text-base leading-6 text-white">
-                The front desk spends hours calling patients to fill last-minute cancellations.
-              </p>
-            </article>
-            <article data-swim className="cursor-pointer rounded-2xl border border-white/10 bg-[#002D40]/90 p-6">
-              <h3 className="text-sm font-medium text-[#02B3CE]">After</h3>
-              <p className="mt-3 text-base leading-6 text-white">
-                The agent texts the waitlist, books the open slot, and updates the calendar. Staff just approves.
-              </p>
-            </article>
+            <Reveal delay={80}>
+              <article className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                <h3 className="text-sm font-medium text-[#9BB8C4]">Before</h3>
+                <p className="mt-3 text-base leading-6 text-white">
+                  The front desk spends hours calling patients to fill last-minute cancellations.
+                </p>
+              </article>
+            </Reveal>
+            <Reveal delay={160}>
+              <article className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                <h3 className="text-sm font-medium text-[#02B3CE]">After</h3>
+                <p className="mt-3 text-base leading-6 text-white">
+                  The agent texts the waitlist, books the open slot, and updates the calendar. Staff just approves.
+                </p>
+              </article>
+            </Reveal>
           </div>
 
-          <AgentFlow />
+          <Reveal delay={120}>
+            <AgentFlow />
+          </Reveal>
         </div>
       </section>
 
-      <section id="how-to-start" className="relative scroll-mt-20 px-6 py-16 md:px-8">
-        <div data-rise className="relative mx-auto max-w-5xl">
+      <section id="how-to-start" className="relative scroll-mt-20 bg-[#002D40] px-6 py-16 md:px-8">
+        <div className="relative mx-auto max-w-5xl">
           <h2 className="sr-only">How to start</h2>
-          <ol className="grid gap-8 md:grid-cols-3 md:gap-6">
+          <RevealList className="grid gap-8 md:grid-cols-3 md:gap-6">
             {steps.map((step) => (
-              <li key={step.n} data-swim className="cursor-pointer border-t border-white/10 pt-4">
+              <li key={step.n} className="border-t border-white/10 pt-4">
                 <p className="text-2xl font-medium tabular-nums text-white">{step.n}</p>
                 <h3 className="mt-2 text-lg font-medium text-white">{step.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#D5E6EC] sm:text-base">{step.body}</p>
               </li>
             ))}
-          </ol>
+          </RevealList>
         </div>
       </section>
 
-      <section id="founder" className="scroll-mt-20 px-6 py-16 md:px-8">
-        <div data-rise className="mx-auto flex max-w-5xl flex-col items-start gap-8 md:flex-row md:gap-12">
+      <section id="founder" className="scroll-mt-20 bg-[#002D40] px-6 py-16 md:px-8">
+        <Reveal className="mx-auto flex max-w-5xl flex-col items-start gap-8 md:flex-row md:gap-12">
           <div className="flex shrink-0 flex-col items-start">
             <Image
               src="/images/taylor-larson.webp"
@@ -211,20 +240,20 @@ export default function HomePage() {
               </ul>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      <section id="websites" className="scroll-mt-20 px-6 md:px-8">
-        <div data-rise className="mx-auto max-w-5xl rounded-2xl border border-white/10 px-6 py-4 md:flex md:items-baseline md:gap-4">
+      <section id="websites" className="scroll-mt-20 bg-[#002D40] px-6 md:px-8">
+        <Reveal className="mx-auto max-w-5xl rounded-2xl border border-white/10 px-6 py-4 md:flex md:items-baseline md:gap-4">
           <h2 className="text-lg font-medium text-white">We also build websites</h2>
           <p className="mt-1 text-sm leading-6 text-[#D5E6EC] md:mt-0">
             Design, build, hosting, and updates for small businesses.
           </p>
-        </div>
+        </Reveal>
       </section>
 
-      <section id="contact" className="relative scroll-mt-20 px-6 py-16 md:px-8">
-        <div data-rise className="relative mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-start md:gap-12">
+      <section id="contact" className="relative scroll-mt-20 bg-[#002D40] px-6 py-16 md:px-8">
+        <Reveal className="relative mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-start md:gap-12">
           <div>
             <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">Book a free audit</h2>
             <p className="mt-3 max-w-md text-base leading-7 text-[#D5E6EC]">
@@ -241,10 +270,9 @@ export default function HomePage() {
             </p>
           </div>
           <ContactForm />
-        </div>
+        </Reveal>
       </section>
       <Footer />
-      </div>
     </div>
   )
 }

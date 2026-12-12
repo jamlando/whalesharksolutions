@@ -4,7 +4,7 @@ import { AUDIT_EMAIL } from '@/lib/audit-mailto'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-transparent px-6 py-10 text-white md:px-8">
+    <footer className="border-t border-white/10 bg-[#002D40] px-6 py-10 text-white md:px-8">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center">
         <Image
           src="/images/wSharkWhiteTransparentv1.svg"
