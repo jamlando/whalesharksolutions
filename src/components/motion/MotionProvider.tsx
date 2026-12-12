@@ -181,24 +181,23 @@ export default function MotionProvider() {
       const cover = document.querySelector<HTMLElement>('[data-sheet="20"]')
       if (hero && cover) {
         const progress = clamp(1 - cover.getBoundingClientRect().top / viewportHeight, 0, 1)
-        hero.style.transform = `translate3d(0, ${(-40 * progress).toFixed(2)}px, 0)`
+        hero.style.transform = `translate3d(0, ${(-72 * progress).toFixed(2)}px, 0)`
       }
 
-      const shift = (selector: string, amount: number) => {
-        const node = document.querySelector<HTMLElement>(selector)
-        if (!node) return
-        const rect = node.getBoundingClientRect()
-        if (rect.bottom < -80 || rect.top > viewportHeight + 80) {
-          node.style.transform = ''
-          return
+      const portrait = document.querySelector<HTMLElement>('[data-parallax="portrait"]')
+      const mark = document.querySelector<HTMLElement>('[data-parallax="mark"]')
+      const founderCover = document.querySelector<HTMLElement>('[data-sheet="40"]')
+      if (portrait && founderCover) {
+        const rect = portrait.getBoundingClientRect()
+        if (rect.bottom < -160 || rect.top > viewportHeight + 160) {
+          portrait.style.transform = ''
+          if (mark) mark.style.transform = ''
+        } else {
+          const progress = clamp(1 - founderCover.getBoundingClientRect().top / viewportHeight, 0, 1)
+          portrait.style.transform = `translate3d(0, ${((progress - 0.35) * 64).toFixed(2)}px, 0)`
+          if (mark) mark.style.transform = `translate3d(0, ${((progress - 0.35) * 28).toFixed(2)}px, 0)`
         }
-        const delta = (rect.top + rect.height / 2 - viewportHeight / 2) / viewportHeight
-        const y = clamp(delta, -0.65, 0.65) * amount
-        node.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`
       }
-
-      shift('[data-parallax="portrait"]', 28)
-      shift('[data-parallax="mark"]', 12)
     }
 
     const requestPaint = () => {
